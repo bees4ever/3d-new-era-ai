@@ -98,18 +98,118 @@ pub(crate) struct RoomSpec {
 pub(crate) struct EsmogSpec {
     /// Floor polygon.
     pub pts: Vec<Point2>,
+    /// Zone name.
     pub name: Option<String>,
     /// Height cm (default 250).
     pub h: Option<f64>,
+    /// Reading.
     pub value: Option<f64>,
+    /// E.g. `V/m`.
     pub unit: Option<String>,
+}
+
+fn turn_kind(
+    degrees: i32,
+) -> EditResult<(newera_core::stairs::TurnKind, newera_core::stairs::Turn)> {
+    use newera_core::stairs::{Turn, TurnKind};
+    let turn = if degrees < 0 { Turn::Left } else { Turn::Right };
+    match degrees.abs() {
+        90 => Ok((TurnKind::Quarter, turn)),
+        180 => Ok((TurnKind::Half, turn)),
+        _ => Err(format!(
+            "turn is 90 or 180, negative to the left (not {degrees})"
+        )),
+    }
+}
+
+/// A new turning stair from `a` (its foot) up to `b`: the rise is the
+/// difference of their heights, or the storey's when they are level.
+fn turning_stair(
+    doc: &mut Document,
+    spec: &PlaceSpec,
+    a: [f64; 3],
+    b: [f64; 3],
+) -> EditResult<newera_core::Furniture> {
+    use newera_core::stairs::{self, Steps, TurnKind, TurnStair};
+    let home = doc.home();
+    let here = home.elevation_of(home.current_level());
+    let storey = home
+        .levels
+        .iter()
+        .map(|l| l.elevation - here)
+        .filter(|d| *d > 20.0)
+        .fold(None, |best: Option<f64>, d| {
+            Some(best.map_or(d, |b: f64| b.min(d)))
+        })
+        .unwrap_or(home.wall_height + 20.0);
+    let rise = b[2] - a[2];
+    let height = if rise > 1.0 { rise } else { storey };
+    let (bottom, top) = (Point2::new(a[0], a[1]), Point2::new(b[0], b[1]));
+    let mut plan = TurnStair {
+        bottom: [0.0; 2],
+        top: [0.0; 2],
+        turn: stairs::Turn::Right,
+        kind: TurnKind::Quarter,
+        width: spec.w.unwrap_or(90.0),
+        steps: spec.steps.map_or(Steps::Rise(18.0), Steps::Count),
+    };
+    match spec.turn {
+        Some(degrees) => (plan.kind, plan.turn) = turn_kind(degrees)?,
+        // Far apart both ways an L, side by side a U.
+        None => {
+            if stairs::layout(bottom, top, 0.0, height, &plan).is_err() {
+                plan.kind = TurnKind::Half;
+            }
+        }
+    }
+    let template = newera_core::Furniture {
+        name: spec.name.clone().unwrap_or_default(),
+        color: Some(spec.color.unwrap_or([214, 206, 192])),
+        elevation: a[2],
+        ..newera_core::Furniture::default()
+    };
+    stairs::build(
+        bottom,
+        top,
+        spec.angle.unwrap_or(0.0),
+        height,
+        plan,
+        &template,
+        &mut || doc.new_furniture_id(),
+    )
+    .map_err(|e| e.to_string())
+}
+
+/// Builds a stair group again after its height, flight ends (`pts`) or
+/// width changed.
+fn rebuild_stair(
+    doc: &mut Document,
+    f: &newera_core::Furniture,
+    ends: Option<&[Point2]>,
+    width: Option<f64>,
+) -> EditResult<newera_core::Furniture> {
+    use newera_core::stairs;
+    let Some(mut plan) = f.stair else {
+        return Err(format!("{} is not a turning stair", f.id));
+    };
+    let (bottom, top) = match ends {
+        None => stairs::points(f, &plan),
+        Some([bottom, top]) => (*bottom, *top),
+        Some(_) => return Err("a stair's `pts` are [bottom, top]".into()),
+    };
+    plan.width = width.unwrap_or(plan.width);
+    let mut first = Some(f.id);
+    stairs::build(bottom, top, f.angle, f.height, plan, f, &mut || {
+        first.take().unwrap_or_else(|| doc.new_furniture_id())
+    })
+    .map_err(|e| e.to_string())
 }
 
 #[derive(Debug, Default, Deserialize, JsonSchema)]
 pub(crate) struct DimSpec {
-    /// Start of a free dimension, `[x,y]` cm.
+    /// Start of a free dimension.
     pub a: Option<Point2>,
-    /// End of a free dimension, `[x,y]` cm.
+    /// End of a free dimension.
     pub b: Option<Point2>,
     /// Measure a wall: `side` picks the line, `chain` splits at openings.
     pub wall: Option<String>,
@@ -135,7 +235,7 @@ pub(crate) struct DimSpec {
 pub(crate) struct LabelSpec {
     /// What the label says.
     pub text: String,
-    /// Center of the text, `[x,y]` cm.
+    /// Center of the text.
     pub at: Point2,
     /// Text height cm (default 24).
     pub size: Option<f64>,
@@ -247,7 +347,7 @@ impl CreateParams {
 
 #[derive(Debug, Default, Clone, Copy, Deserialize, JsonSchema)]
 pub(crate) struct SkylightSpec {
-    /// Center on the plan, `[x,y]` cm.
+    /// Center on the plan.
     pub at: Point2,
     /// Size along the ridge, cm.
     pub w: Option<f64>,
@@ -261,9 +361,9 @@ pub(crate) struct SolidSpec {
     pub pts: Option<Vec<Point2>>,
     /// Cross-section `[[u,z]]` swept a→b.
     pub profile: Option<Vec<Point2>>,
-    /// With `profile`: where the sweep starts, `[x,y]` cm.
+    /// With `profile`: where the sweep starts.
     pub a: Option<Point2>,
-    /// With `profile`: where the sweep ends, `[x,y]` cm.
+    /// With `profile`: where the sweep ends.
     pub b: Option<Point2>,
     /// Outline thickness cm (default 15).
     pub h: Option<f64>,
@@ -961,7 +1061,7 @@ fn apply_esmog_reading(zone: &mut EsmogZone, text: &str) -> EditResult<()> {
     }
     zone.value = Some(value);
     if let Some(unit) = rest.filter(|u| !u.is_empty()) {
-        zone.unit = unit.to_owned();
+        unit.clone_into(&mut zone.unit);
     }
     Ok(())
 }
@@ -978,7 +1078,7 @@ pub(crate) fn update(doc: &mut Document, items: Vec<UpdateSpec>) -> EditResult<U
     // Each wall whose ends moved, as it was: its openings follow it.
     let mut reshaped_from: Vec<Wall> = Vec::new();
     let asked: Vec<ElementId> = items.iter().filter_map(|i| i.id.parse().ok()).collect();
-    for spec in items {
+    for mut spec in items {
         let id: ElementId = spec.id.parse().map_err(|e| format!("{e}"))?;
         let Some(element) = doc.home().element(id) else {
             rename_part(doc.home(), id, spec, &mut commands)?;
@@ -1239,7 +1339,17 @@ pub(crate) fn update(doc: &mut Document, items: Vec<UpdateSpec>) -> EditResult<U
                 Element::Label(l)
             }
             Element::Furniture(mut f) => {
-                if let Some(pts) = &spec.pts {
+                if f.stair.is_some() {
+                    if spec.h.is_some() || spec.w.is_some() || spec.pts.is_some() {
+                        // Its box follows the flight, not the other way round.
+                        let width = spec.w.take();
+                        let ends = spec.pts.take();
+                        let mut moved = f.clone();
+                        moved.height = spec.h.take().unwrap_or(f.height);
+                        f = rebuild_stair(doc, &moved, ends.as_deref(), width)?;
+                    }
+                    spec.d = None;
+                } else if let Some(pts) = &spec.pts {
                     if !matches!(f.shape, Some(newera_core::SolidShape::Outline(_))) {
                         return Err(format!(
                             "`pts` applies to a solid drawn from an outline; {id} is not one"
@@ -1924,6 +2034,53 @@ mod tests {
     }
 
     #[test]
+    fn a_turning_stair_is_created_and_changed_in_place() {
+        let mut doc = Document::default();
+        let ids = place_noting(
+            &mut doc,
+            vec![PlaceSpec {
+                cat: newera_core::stairs::CATALOG.into(),
+                a: Some([0.0, 0.0, 0.0]),
+                b: Some([250.0, -300.0, 270.0]),
+                steps: Some(15),
+                ..PlaceSpec::default()
+            }],
+        )
+        .unwrap()
+        .ids;
+        assert_eq!(ids.len(), 1);
+        let id: newera_core::FurnitureId = ids[0].parse().unwrap();
+        let stair = doc.home().piece(id).unwrap().clone();
+        assert_eq!(stair.children.len(), 15);
+        assert_eq!(stair.catalog, newera_core::stairs::CATALOG);
+        update(
+            &mut doc,
+            vec![UpdateSpec {
+                id: ids[0].clone(),
+                h: Some(288.0),
+                w: Some(100.0),
+                ..UpdateSpec::default()
+            }],
+        )
+        .unwrap();
+        let home = doc.home();
+        let stair = home.piece(id).unwrap();
+        assert_eq!(home.furniture.len(), 1, "changed in place");
+        assert_eq!(stair.children.len(), 15, "still 15 risers");
+        assert!((stair.height - 288.0).abs() < 1e-9);
+        assert!((stair.stair.unwrap().width - 100.0).abs() < 1e-9);
+        let err = update(
+            &mut doc,
+            vec![UpdateSpec {
+                id: ids[0].clone(),
+                pts: Some(vec![Point2::new(0.0, 0.0)]),
+                ..UpdateSpec::default()
+            }],
+        );
+        assert!(err.is_err());
+    }
+
+    #[test]
     fn overlapping_esmog_zones_stay_two() {
         let mut doc = Document::default();
         let pts = |ox: f64| {
@@ -2599,10 +2756,14 @@ pub(crate) struct PlaceSpec {
     /// Doors: a point `[x,y]` on the side the leaf swings into (e.g. inside the bathroom).
     pub into: Option<Point2>,
     /// With `cat:"beam"`: end points `[x,y,z]` cm (z above the storey floor);
-    /// `w`×`h` is the section (default 10×20).
+    /// `w`×`h` is the section (default 10×20). `cat:"stairs-turn"`: foot.
     pub a: Option<[f64; 3]>,
-    /// With `cat:"beam"`: the other end point `[x,y,z]` cm.
+    /// With `cat:"beam"`: the other end point `[x,y,z]` cm. Stairs: top.
     pub b: Option<[f64; 3]>,
+    /// Stairs: 90 or 180 (default: what fits), negative turns left.
+    pub turn: Option<i32>,
+    /// Stairs: riser count (default: 18 cm risers).
+    pub steps: Option<u32>,
     /// Light it gives (fixtures come with theirs).
     pub light: Option<LightSpec>,
 }
@@ -3155,6 +3316,21 @@ pub(crate) fn place_noting(doc: &mut Document, items: Vec<PlaceSpec>) -> EditRes
         }
         if spec.model.is_none() && (spec.unit.is_some() || spec.stretch.is_some()) {
             return Err("unit and stretch are for model=<file>".into());
+        }
+        if spec.cat == newera_core::stairs::CATALOG {
+            let (Some(a), Some(b)) = (spec.a, spec.b) else {
+                return Err("a turning stair needs `a` (foot) and `b` (top) as [x,y,z]".into());
+            };
+            let piece = turning_stair(doc, &spec, a, b)?;
+            ids.push(piece.id.to_string());
+            commands.push(Command::insert(piece));
+            return Ok(());
+        }
+        if spec.turn.is_some() || spec.steps.is_some() {
+            return Err(format!(
+                "turn and steps are for cat:\"{}\"",
+                newera_core::stairs::CATALOG
+            ));
         }
         if spec.cat == "beam" && (spec.a.is_some() || spec.b.is_some()) {
             let (Some(a), Some(b)) = (spec.a, spec.b) else {

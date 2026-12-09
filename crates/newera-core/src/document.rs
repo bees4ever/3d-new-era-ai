@@ -4,9 +4,7 @@ use std::sync::{Arc, RwLock, RwLockReadGuard, RwLockWriteGuard};
 use crate::command::Command;
 use crate::error::{CoreError, CoreResult};
 use crate::home::Home;
-use crate::ids::{
-    DimensionId, EsmogId, FurnitureId, LabelId, LevelId, PolylineId, RoomId, WallId,
-};
+use crate::ids::{DimensionId, EsmogId, FurnitureId, LabelId, LevelId, PolylineId, RoomId, WallId};
 
 /// One version of the project, with its own edit history.
 #[derive(Debug, Clone)]

@@ -1,5 +1,5 @@
 {
-  "total": 123529,
+  "total": 123720,
   "tools": {
     "accept": {
       "total": 1360,
@@ -26,9 +26,9 @@
       "output": 76
     },
     "cabinet_run": {
-      "total": 2608,
+      "total": 2599,
       "description": 824,
-      "input": 1266,
+      "input": 1257,
       "output": 294
     },
     "cameras": {
@@ -44,9 +44,9 @@
       "output": 163
     },
     "create": {
-      "total": 9411,
-      "description": 505,
-      "input": 8429,
+      "total": 9305,
+      "description": 426,
+      "input": 8402,
       "output": 255
     },
     "cut_list": {
@@ -206,9 +206,9 @@
       "output": 90
     },
     "home": {
-      "total": 2462,
+      "total": 2460,
       "description": 594,
-      "input": 1218,
+      "input": 1216,
       "output": 481
     },
     "joinery": {
@@ -266,9 +266,9 @@
       "output": 793
     },
     "place": {
-      "total": 7765,
-      "description": 1043,
-      "input": 5589,
+      "total": 8064,
+      "description": 1111,
+      "input": 5820,
       "output": 896
     },
     "plugins": {
@@ -323,7 +323,7 @@
       "total": 795,
       "description": 274,
       "input": 33,
-      "output": 181
+      "output": 175
     },
     "update": {
       "total": 9830,

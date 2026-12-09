@@ -2328,6 +2328,124 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Porte-fenêtre",
             "Fenstertür",
         ],
+        "Escada com curva" => [
+            "Turning stair",
+            "Escalera con giro",
+            "Escalier tournant",
+            "Treppe mit Kurve",
+        ],
+        "Clique onde a escada começa embaixo e onde chega em cima · altura, giro e degraus no diálogo" => {
+            [
+                "Click where the stair starts at the bottom and where it arrives at the top · height, turn and steps in the dialog",
+                "Haga clic donde la escalera empieza abajo y donde llega arriba · altura, giro y peldaños en el diálogo",
+                "Cliquez où l'escalier commence en bas et où il arrive en haut · hauteur, giration et marches dans la boîte de dialogue",
+                "Klicken Sie, wo die Treppe unten beginnt und wo sie oben ankommt · Höhe, Drehung und Stufen im Dialog",
+            ]
+        }
+        "Escada em L" => [
+            "L-shaped stair",
+            "Escalera en L",
+            "Escalier quart tournant",
+            "Viertelgewendelte Treppe",
+        ],
+        "Escada em U" => [
+            "U-shaped stair",
+            "Escalera en U",
+            "Escalier demi-tournant",
+            "Halbgewendelte Treppe",
+        ],
+        "Modificar escada" => [
+            "Modify stair",
+            "Modificar escalera",
+            "Modifier l'escalier",
+            "Treppe ändern",
+        ],
+        "Giro" => ["Turn", "Giro", "Giration", "Drehung"],
+        "90° (em L)" => [
+            "90° (L)",
+            "90° (en L)",
+            "90° (quart tournant)",
+            "90° (L-Form)",
+        ],
+        "180° (em U)" => [
+            "180° (U)",
+            "180° (en U)",
+            "180° (demi-tournant)",
+            "180° (U-Form)",
+        ],
+        "Sentido" => ["Direction", "Sentido", "Sens", "Drehrichtung"],
+        "Altura total" => [
+            "Total height",
+            "Altura total",
+            "Hauteur totale",
+            "Gesamthöhe",
+        ],
+        "Degraus" => ["Steps", "Peldaños", "Marches", "Stufen"],
+        "Número" => ["Count", "Número", "Nombre", "Anzahl"],
+        "Início embaixo" => [
+            "Bottom start",
+            "Inicio abajo",
+            "Départ en bas",
+            "Start unten",
+        ],
+        "Chegada em cima" => [
+            "Top arrival",
+            "Llegada arriba",
+            "Arrivée en haut",
+            "Ankunft oben",
+        ],
+        "{} degraus · espelho {} · piso {} · passo {}" => [
+            "{} steps · rise {} · going {} · stride {}",
+            "{} peldaños · contrahuella {} · huella {} · paso {}",
+            "{} marches · hauteur {} · giron {} · pas {}",
+            "{} Stufen · Steigung {} · Auftritt {} · Schrittmaß {}",
+        ],
+        "O passo (2 × espelho + piso) deveria ficar entre 59 e 65 cm" => [
+            "The stride (2 × rise + going) should be between 59 and 65 cm",
+            "El paso (2 × contrahuella + huella) debería estar entre 59 y 65 cm",
+            "Le pas (2 × hauteur + giron) devrait être entre 59 et 65 cm",
+            "Das Schrittmaß (2 × Steigung + Auftritt) sollte zwischen 59 und 65 cm liegen",
+        ],
+        "Degrau mais estreito no lado interno: {}" => [
+            "Narrowest step on the inner side: {}",
+            "Peldaño más estrecho en el lado interior: {}",
+            "Marche la plus étroite côté intérieur : {}",
+            "Schmalster Auftritt innen: {}",
+        ],
+        "Largura {} cm: use de 30 a 400 cm" => [
+            "Width {} cm: use 30 to 400 cm",
+            "Anchura {} cm: use de 30 a 400 cm",
+            "Largeur {} cm : utilisez 30 à 400 cm",
+            "Breite {} cm: bitte 30 bis 400 cm",
+        ],
+        "Altura {} cm: uma escada precisa de pelo menos 20 cm" => [
+            "Height {} cm: a stair needs at least 20 cm",
+            "Altura {} cm: una escalera necesita al menos 20 cm",
+            "Hauteur {} cm : un escalier demande au moins 20 cm",
+            "Höhe {} cm: eine Treppe braucht mindestens 20 cm",
+        ],
+        "Para girar 90° a chegada precisa ficar a pelo menos {} cm do início nos dois eixos (agora {} e {})" => {
+            [
+                "To turn 90° the top must be at least {} cm from the bottom along both axes (now {} and {})",
+                "Para girar 90° la llegada debe estar al menos a {} cm del inicio en ambos ejes (ahora {} y {})",
+                "Pour tourner de 90° l'arrivée doit être à au moins {} cm du départ sur les deux axes (actuellement {} et {})",
+                "Für 90° muss die Ankunft auf beiden Achsen mindestens {} cm vom Start entfernt sein (jetzt {} und {})",
+            ]
+        }
+        "Para girar 180° os dois pontos precisam estar a pelo menos a largura ({} cm) um do outro (agora {} cm)" => {
+            [
+                "To turn 180° the two points must be at least the width ({} cm) apart (now {} cm)",
+                "Para girar 180° los dos puntos deben estar separados al menos el ancho ({} cm) (ahora {} cm)",
+                "Pour tourner de 180° les deux points doivent être écartés d'au moins la largeur ({} cm) (actuellement {} cm)",
+                "Für 180° müssen die beiden Punkte mindestens eine Treppenbreite ({} cm) auseinander liegen (jetzt {} cm)",
+            ]
+        }
+        "Os degraus não cabem nesta curva" => [
+            "The steps do not fit this turn",
+            "Los peldaños no caben en este giro",
+            "Les marches ne tiennent pas dans ce virage",
+            "Die Stufen passen nicht in diese Kurve",
+        ],
         "Escada reta" => [
             "Straight stair",
             "Escalera recta",

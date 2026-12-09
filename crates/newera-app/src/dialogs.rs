@@ -11,6 +11,8 @@ use crate::app::{NewEraApp, Pending};
 
 #[derive(Debug, Clone)]
 pub(crate) enum Dialog {
+    /// A turning stair, new or changed.
+    Stair(crate::stairs::StairForm),
     ModifyWalls {
         ids: Vec<WallId>,
         /// Only for a single wall: editable endpoints.
@@ -133,7 +135,7 @@ impl Dialog {
         match elements {
             [Element::Room(r)] => Some(Self::ModifyRoom(r.clone())),
             [Element::Esmog(z)] => Some(Self::ModifyEsmog {
-                value_text: esmog_value_text(&z),
+                value_text: esmog_value_text(z),
                 zone: z.clone(),
                 focus_reading: true,
             }),
@@ -141,6 +143,9 @@ impl Dialog {
             [Element::Label(l)] => Some(Self::ModifyLabel(l.clone())),
             [Element::Level(l)] => Some(Self::ModifyLevel(l.clone())),
             [Element::Polyline(p)] => Some(Self::ModifyPolyline(p.clone())),
+            [Element::Furniture(f)] if f.stair.is_some() => {
+                crate::stairs::StairForm::of(f).map(Self::Stair)
+            }
             [Element::Furniture(f)] => Some(Self::ModifyFurniture {
                 piece: f.clone(),
                 keep_ratio: false,
@@ -166,7 +171,7 @@ fn parse_esmog_value(text: &str) -> Option<f64> {
     text.parse().ok().filter(|v: &f64| v.is_finite())
 }
 
-fn cm(value: &mut f64, range: std::ops::RangeInclusive<f64>) -> DragValue<'_> {
+pub(crate) fn cm(value: &mut f64, range: std::ops::RangeInclusive<f64>) -> DragValue<'_> {
     DragValue::new(value)
         .range(range)
         .suffix(" cm")
@@ -175,7 +180,11 @@ fn cm(value: &mut f64, range: std::ops::RangeInclusive<f64>) -> DragValue<'_> {
 }
 
 /// Shows a dialog with OK/Cancel. Returns `Some(true)` on OK, `Some(false)` on cancel.
-fn modal(ctx: &egui::Context, title: &str, body: impl FnOnce(&mut egui::Ui)) -> Option<bool> {
+pub(crate) fn modal(
+    ctx: &egui::Context,
+    title: &str,
+    body: impl FnOnce(&mut egui::Ui),
+) -> Option<bool> {
     let mut result = None;
     let response = crate::theme::modal(ctx, egui::Id::unique("newera-dialog")).show(ctx, |ui| {
         // One width for every form in the window, so opening two in a row
@@ -325,7 +334,7 @@ pub(crate) fn material_editor(
 
 /// The two columns every dialog is made of: what the property is called on
 /// the left, quiet as a spec sheet, and what it is set to on the right.
-fn grid(ui: &mut egui::Ui, id: &str, rows: impl FnOnce(&mut egui::Ui)) {
+pub(crate) fn grid(ui: &mut egui::Ui, id: &str, rows: impl FnOnce(&mut egui::Ui)) {
     let t = crate::theme::of(ui.visuals());
     ui.scope(|ui| {
         ui.visuals_mut().widgets.noninteractive.fg_stroke.color = t.ink_dim;
@@ -341,6 +350,7 @@ fn grid(ui: &mut egui::Ui, id: &str, rows: impl FnOnce(&mut egui::Ui)) {
 pub(crate) fn show(app: &mut NewEraApp, ctx: &egui::Context, dialog: Dialog) -> DialogOutcome {
     let unit = app.unit();
     match dialog {
+        Dialog::Stair(form) => crate::stairs::show(app, ctx, form),
         Dialog::ModifyWalls {
             ids,
             mut points,

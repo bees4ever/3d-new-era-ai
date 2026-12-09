@@ -444,6 +444,10 @@ pub struct Furniture {
     /// Outline of the hole stairs cut in the floor above (SVG path, unit square).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub staircase_cut_out: Option<String>,
+    /// A turning stair this group is built from; its steps are rebuilt from
+    /// it ([`crate::stairs`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stair: Option<crate::stairs::TurnStair>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub name_visible: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -493,6 +497,7 @@ impl Default for Furniture {
             children: Vec::new(),
             drop_on_top: 1.0,
             staircase_cut_out: None,
+            stair: None,
             name_visible: false,
             name_style: None,
             name_offset: [0.0, 0.0],
