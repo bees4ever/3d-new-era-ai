@@ -244,18 +244,48 @@ fn rooms_on_side(home: &Home, wall: &Wall, side: i8) -> Vec<String> {
     let probe = Point2::new(mid.x - dy * off, mid.y + dx * off);
     home.rooms
         .iter()
-        .filter(|r| r.level == wall.level && r.points.len() >= 3)
+        .filter(|r| home.on_level(r.level, wall.level) && r.points.len() >= 3)
         .filter(|r| inside_room(&r.points, probe, 0.0))
         .map(|r| r.name.clone())
         .filter(|n| !n.is_empty())
         .collect()
 }
 
+/// A name as the sheet shows it: without notes for the editor that name
+/// other elements, like `Schuko (Optik zu f987)` → `Schuko`.
+fn plain_name(name: &str) -> String {
+    let is_id = |word: &str| {
+        let digits = word.trim_start_matches(|c: char| c.is_ascii_lowercase());
+        let prefix = word.len() - digits.len();
+        (1..=2).contains(&prefix)
+            && !digits.is_empty()
+            && digits.chars().all(|c| c.is_ascii_digit())
+    };
+    let mut out = String::new();
+    let mut rest = name;
+    while let Some(open) = rest.find('(') {
+        let Some(close) = rest[open..].find(')').map(|c| open + c) else {
+            break;
+        };
+        let inside = &rest[open + 1..close];
+        out.push_str(&rest[..open]);
+        if !inside
+            .split(|c: char| !c.is_ascii_alphanumeric())
+            .any(is_id)
+        {
+            out.push_str(&rest[open..=close]);
+        }
+        rest = &rest[close + 1..];
+    }
+    out.push_str(rest);
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 /// The faces worth a sheet among `walls`: every side of a wall a room is
 /// on; a wall in no room only when something is on it, or when no wall here
 /// is in a room at all.
 pub fn wall_faces(home: &Home, walls: &[Wall]) -> Vec<WallFace> {
-    let fixtures = wall_fixtures(&home.walls, &home.furniture);
+    let fixtures = wall_fixtures(&home.walls, &home.furniture, home.base_level());
     let cuts = home.wall_cuts();
     let mut faces = Vec::new();
     let mut bare = Vec::new();
@@ -686,7 +716,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
     };
     let along = |p: Point2| x_of((p.x - wall.start.x) * dx + (p.y - wall.start.y) * dy);
 
-    let all_fixtures = wall_fixtures(&home.walls, &home.furniture);
+    let all_fixtures = wall_fixtures(&home.walls, &home.furniture, home.base_level());
     let fixtures: Vec<&WallFixture> = all_fixtures[face.wall]
         .iter()
         .filter(|f| face.rooms.is_empty() || f.side == face.side)
@@ -699,7 +729,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
     for root in home
         .furniture
         .iter()
-        .filter(|f| f.visible && f.level == wall.level && !f.is_opening())
+        .filter(|f| f.visible && home.on_level(f.level, wall.level) && !f.is_opening())
     {
         if fixture_ids.contains(&root.id) || on_ceiling(root) || root.elevation >= band - 1.0 {
             continue;
@@ -812,7 +842,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
         if let Some((last, last_x)) = marks.last_mut()
             && matches!(kind, Kind::Socket | Kind::DoubleSocket)
             && last.kind == kind
-            && last.name == fix.name
+            && last.name == plain_name(&fix.name)
             && (last.h - h).abs() < 1.0
             && x - *last_x <= fix.width.max(8.0) + 4.0
         {
@@ -829,7 +859,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
                 count: 1,
                 x,
                 h,
-                name: fix.name.clone(),
+                name: plain_name(&fix.name),
             },
             x,
         ));
@@ -1053,7 +1083,15 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
     let limit = len.max(sheet.pt(200.0));
     for kind in kinds {
         let label = kind.label(words).to_owned();
-        let w = sheet.symbol() * 1.6 + sheet.text_width(&label, 7.0) + sheet.pt(10.0);
+        // A symbol with a tag beside it (RJ45, TV, letters) needs the room.
+        let tag = kind.letter(words);
+        let lead = sheet.symbol() * 1.6
+            + if tag.is_empty() {
+                0.0
+            } else {
+                sheet.text_width(tag, 7.0) + sheet.pt(2.0)
+            };
+        let w = lead + sheet.text_width(&label, 7.0) + sheet.pt(10.0);
         if x > 0.0 && x + w > limit {
             x = 0.0;
             y += step;
@@ -1062,7 +1100,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
         sheet.mark(kind, count, Point2::new(x + sheet.symbol() * 0.5, y));
         sheet.text(
             label,
-            Point2::new(x + sheet.symbol() * 1.6, y + sheet.pt(2.5)),
+            Point2::new(x + lead, y + sheet.pt(2.5)),
             7.0,
             INK,
             Align::BaselineLeft,
@@ -1118,6 +1156,24 @@ mod tests {
         scene
             .items
             .iter()
+    #[test]
+    fn notes_naming_other_elements_leave_the_sheet() {
+        use super::plain_name;
+        assert_eq!(
+            plain_name("SCHUKO-Steckdose reinweiß (Optik zu f987)"),
+            "SCHUKO-Steckdose reinweiß"
+        );
+        assert_eq!(
+            plain_name("Lichtaustritt unten (f990)"),
+            "Lichtaustritt unten"
+        );
+        assert_eq!(
+            plain_name("Steckdose mitte (1,10 m)"),
+            "Steckdose mitte (1,10 m)"
+        );
+        assert_eq!(plain_name("Wandleuchte (Up/Down)"), "Wandleuchte (Up/Down)");
+    }
+
             .filter_map(|i| match &i.primitive {
                 Primitive::Text { text, .. } => Some(text.clone()),
                 _ => None,

@@ -1011,6 +1011,11 @@ fn is_wall_fixture(piece: &Furniture) -> bool {
     if !piece.visible || piece.is_opening() || piece.is_group() || on_ceiling(piece) {
         return false;
     }
+    // A helper smaller than any box on a wall: where a lamp's light leaves,
+    // a marker. Nothing an installer fits.
+    if piece.width.max(piece.height) < 2.0 {
+        return false;
+    }
     if is_lamp(piece) {
         return true;
     }
@@ -1032,10 +1037,12 @@ fn is_wall_fixture(piece: &Furniture) -> bool {
 
 /// Pieces set on each wall, in `walls` order. A point is given to the
 /// nearest wall it sits in or on, so a corner socket is not drawn twice; a
-/// lamp in the middle of a room is on no wall.
+/// lamp in the middle of a room is on no wall. `base` is the level an
+/// element without one stands on ([`crate::Home::base_level`]).
 pub fn wall_fixtures(
     walls: &[crate::elements::Wall],
     furniture: &[Furniture],
+    base: Option<crate::ids::LevelId>,
 ) -> Vec<Vec<WallFixture>> {
     let mut out = vec![Vec::new(); walls.len()];
     for piece in furniture.iter().flat_map(Furniture::flatten) {
@@ -1045,7 +1052,7 @@ pub fn wall_fixtures(
         let Some((i, along, side)) = walls
             .iter()
             .enumerate()
-            .filter(|(_, w)| !w.is_arc() && w.level == piece.level)
+            .filter(|(_, w)| !w.is_arc() && w.level.or(base) == piece.level.or(base))
             .filter_map(|(i, w)| {
                 let len = w.start.distance(w.end);
                 if len < 1e-9 {
@@ -1576,7 +1583,7 @@ mod tests {
             Point2::new(0.0, 200.0),
             Point2::new(400.0, 200.0),
         );
-        let lists = wall_fixtures(&[wall, other], &[low, lamp, ceiling, sofa]);
+        let lists = wall_fixtures(&[wall, other], &[low, lamp, ceiling, sofa], None);
         assert_eq!(lists[0].len(), 2, "{:?}", lists[0]);
         assert!(
             lists[0]
