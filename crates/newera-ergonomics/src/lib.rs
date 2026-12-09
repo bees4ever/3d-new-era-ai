@@ -2399,7 +2399,7 @@ fn glazed(f: &newera_core::Furniture) -> bool {
     f.opening.as_ref().is_some_and(|o| {
         o.kind == OpeningKind::Window
             || f.catalog == "french-window"
-            || (f.catalog == "door-sliding" && o.sliding)
+            || (matches!(f.catalog.as_str(), "door-sliding" | "door-loft") && o.sliding)
     })
 }
 
@@ -4717,6 +4717,7 @@ mod tests {
                 .collect::<Vec<_>>()
         };
         assert_eq!(dark("door-sliding"), Vec::<String>::new());
+        assert_eq!(dark("door-loft"), Vec::<String>::new());
         assert!(
             !dark("door-sliding-swung").is_empty(),
             "made to swing, its leaves are solid"

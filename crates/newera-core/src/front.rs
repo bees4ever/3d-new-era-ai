@@ -113,6 +113,7 @@ const FRONTS: &[(&str, Front)] = &[
     ("toilet", wall("seat", "cistern")),
     ("basin-cabinet", wall("doors", "back")),
     ("shower", wall("glass entry", "tiled walls")),
+    ("radiator-bath", wall("panel", "back")),
     // Laundry
     ("washer", wall("door", "back")),
     ("dryer", wall("door", "back")),

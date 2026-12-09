@@ -5,7 +5,7 @@ SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
 CARGO   ?= cargo
-ADDR    ?= 127.0.0.1:7878
+ADDR    ?= 127.0.0.1:7879
 BIN     := target/debug/newera
 RELEASE := target/release/newera
 LOG     ?= info,wgpu_core=warn,wgpu_hal=warn,naga=warn,rmcp=warn,egui_wgpu=warn

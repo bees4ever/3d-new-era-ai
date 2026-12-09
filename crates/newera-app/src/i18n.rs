@@ -266,7 +266,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Ouverture du projet",
             "Projekt wird geöffnet",
         ],
-        "Desenhando a planta" => ["Drawing the plan", "Dibujando el plano", "Tracé du plan", "Grundriss wird gezeichnet"],
+        "Desenhando a planta" => [
+            "Drawing the plan",
+            "Dibujando el plano",
+            "Tracé du plan",
+            "Grundriss wird gezeichnet",
+        ],
         "Exportando" => ["Exporting", "Exportando", "Exportation", "Export"],
         "Extraindo imagens e modelos" => [
             "Extracting images and models",
@@ -330,7 +335,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "⚠ Attente interrompue — la tâche se termine en arrière-plan.",
             "⚠ Warten beendet — die Aufgabe läuft im Hintergrund zu Ende.",
         ],
-        "Ajustar ao telhado" => ["Fit to the roof", "Ajustar al tejado", "Ajuster au toit", "An das Dach anpassen"],
+        "Ajustar ao telhado" => [
+            "Fit to the roof",
+            "Ajustar al tejado",
+            "Ajuster au toit",
+            "An das Dach anpassen",
+        ],
         "Código de obras" => [
             "Building code",
             "Código de obras",
@@ -356,8 +366,18 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Meubles sur le mur…",
             "Schränke an der Wand…",
         ],
-        "Balcões" => ["Base cabinets", "Muebles bajos", "Meubles bas", "Unterschränke"],
-        "Aéreos" => ["Wall cabinets", "Muebles altos", "Meubles hauts", "Oberschränke"],
+        "Balcões" => [
+            "Base cabinets",
+            "Muebles bajos",
+            "Meubles bas",
+            "Unterschränke",
+        ],
+        "Aéreos" => [
+            "Wall cabinets",
+            "Muebles altos",
+            "Meubles hauts",
+            "Oberschränke",
+        ],
         "Entre a norma e a lei do município, prevalece o mais restritivo." => [
             "Between the standard and the city's law, the more restrictive one wins.",
             "Entre la norma y la ley del municipio, prevalece la más restrictiva.",
@@ -371,12 +391,14 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Quellen dieser Prüfung:",
         ],
         "Não informado" => ["Not set", "Sin definir", "Non défini", "Nicht gesetzt"],
-        "Referências brasileiras onde existe norma; áreas e janelas variam com o código de obras do município." => [
-            "Brazilian standards where one exists; areas and windows vary with the city's building code.",
-            "Referencias brasileñas donde existe norma; áreas y ventanas varían según el código de obras del municipio.",
-            "Normes brésiliennes lorsqu'elles existent ; surfaces et fenêtres varient selon le code de la construction de la commune.",
-            "Brasilianische Normen, wo es sie gibt; Flächen und Fenster richten sich nach der städtischen Bauordnung.",
-        ],
+        "Referências brasileiras onde existe norma; áreas e janelas variam com o código de obras do município." => {
+            [
+                "Brazilian standards where one exists; areas and windows vary with the city's building code.",
+                "Referencias brasileñas donde existe norma; áreas y ventanas varían según el código de obras del municipio.",
+                "Normes brésiliennes lorsqu'elles existent ; surfaces et fenêtres varient selon le code de la construction de la commune.",
+                "Brasilianische Normen, wo es sie gibt; Flächen und Fenster richten sich nach der städtischen Bauordnung.",
+            ]
+        }
         "Torres / guarda-roupa" => [
             "Tall / wardrobe",
             "Columnas / armario ropero",
@@ -411,14 +433,21 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Frentes" => ["Fronts", "Frentes", "Façades", "Fronten"],
         "Gaveteiros" => ["Drawer units", "Cajoneras", "Blocs-tiroirs", "Schubkästen"],
         "automático" => ["automatic", "automático", "automatique", "automatisch"],
-        "Mede o trecho livre entre cantos, portas, janelas e eletrodomésticos e divide em módulos sem sobras; substitui os armários que já estão nessa parede." => [
-            "Measures the free stretch between corners, doors, windows and appliances and splits it into modules with no leftovers; replaces the cabinets already on that wall.",
-            "Mide el tramo libre entre esquinas, puertas, ventanas y electrodomésticos y lo divide en módulos sin sobras; sustituye los armarios que ya están en esa pared.",
-            "Mesure la portion libre entre angles, portes, fenêtres et appareils, puis la divise en modules sans chute ; remplace les meubles déjà posés sur ce mur.",
-            "Misst die freie Strecke zwischen Ecken, Türen, Fenstern und Geräten und teilt sie in Module ohne Rest; ersetzt die Schränke, die schon an dieser Wand stehen.",
-        ],
+        "Mede o trecho livre entre cantos, portas, janelas e eletrodomésticos e divide em módulos sem sobras; substitui os armários que já estão nessa parede." => {
+            [
+                "Measures the free stretch between corners, doors, windows and appliances and splits it into modules with no leftovers; replaces the cabinets already on that wall.",
+                "Mide el tramo libre entre esquinas, puertas, ventanas y electrodomésticos y lo divide en módulos sin sobras; sustituye los armarios que ya están en esa pared.",
+                "Mesure la portion libre entre angles, portes, fenêtres et appareils, puis la divise en modules sans chute ; remplace les meubles déjà posés sur ce mur.",
+                "Misst die freie Strecke zwischen Ecken, Türen, Fenstern und Geräten und teilt sie in Module ohne Rest; ersetzt die Schränke, die schon an dieser Wand stehen.",
+            ]
+        }
         "Pré-visualizar" => ["Preview", "Vista previa", "Aperçu", "Vorschau"],
-        "Criar armários" => ["Build cabinets", "Crear armarios", "Créer les meubles", "Schränke bauen"],
+        "Criar armários" => [
+            "Build cabinets",
+            "Crear armarios",
+            "Créer les meubles",
+            "Schränke bauen",
+        ],
         "Criado (Ctrl+Z desfaz):" => [
             "Built (Ctrl+Z undoes it):",
             "Creado (Ctrl+Z deshace):",
@@ -432,7 +461,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "portas" => ["doors", "puertas", "portes", "Türen"],
         "gaveteiro" => ["drawers", "cajonera", "tiroirs", "Schubladen"],
         "porta-temperos" => ["pull-out", "especiero", "coulissant", "Auszug"],
-        "canto cego" => ["blind corner", "esquina ciega", "angle borgne", "Eckschrank"],
+        "canto cego" => [
+            "blind corner",
+            "esquina ciega",
+            "angle borgne",
+            "Eckschrank",
+        ],
         "cabideiro" => ["hanging", "barra de colgar", "penderie", "hängend"],
         "referencia" => ["references", "referencia", "référence", "Referenzen"],
         "sobre a geladeira" => [
@@ -494,8 +528,18 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "lugares para dormir" => ["beds", "plazas para dormir", "couchages", "Betten"],
         "banheiros" => ["bathrooms", "baños", "salles de bain", "Bäder"],
         "à mesa" => ["at the table", "en la mesa", "à table", "am Tisch"],
-        "na sala" => ["in the living room", "en el salón", "au salon", "im Wohnzimmer"],
-        "de guarda-roupa" => ["of wardrobe", "de armario ropero", "de dressing", "an Garderobe"],
+        "na sala" => [
+            "in the living room",
+            "en el salón",
+            "au salon",
+            "im Wohnzimmer",
+        ],
+        "de guarda-roupa" => [
+            "of wardrobe",
+            "de armario ropero",
+            "de dressing",
+            "an Garderobe",
+        ],
         "Nada a apontar para esses moradores." => [
             "Nothing to point out for these occupants.",
             "Nada que señalar para estos habitantes.",
@@ -508,26 +552,43 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Sélectionner sur le plan",
             "Im Grundriss wählen",
         ],
-        "Aplicar correção" => ["Apply fix", "Aplicar corrección", "Appliquer la correction", "Korrektur anwenden"],
+        "Aplicar correção" => [
+            "Apply fix",
+            "Aplicar corrección",
+            "Appliquer la correction",
+            "Korrektur anwenden",
+        ],
         "Correção aplicada (Ctrl+Z desfaz)." => [
             "Fix applied (Ctrl+Z undoes it).",
             "Corrección aplicada (Ctrl+Z deshace).",
             "Correction appliquée (Ctrl+Z annule).",
             "Korrektur angewendet (Strg+Z macht sie rückgängig).",
         ],
-        "Referências: NBR 9050, NBR 15575-1 e IBGE; áreas e janelas variam com o código de obras do município." => [
-            "References: NBR 9050, NBR 15575-1 and IBGE; areas and windows vary with the city's building code.",
-            "Referencias: NBR 9050, NBR 15575-1 e IBGE; áreas y ventanas varían según el código de obras del municipio.",
-            "Références : NBR 9050, NBR 15575-1 et IBGE ; surfaces et fenêtres varient selon le code de la construction de la commune.",
-            "Quellen: NBR 9050, NBR 15575-1 und IBGE; Flächen und Fenster richten sich nach der städtischen Bauordnung.",
-        ],
+        "Referências: NBR 9050, NBR 15575-1 e IBGE; áreas e janelas variam com o código de obras do município." => {
+            [
+                "References: NBR 9050, NBR 15575-1 and IBGE; areas and windows vary with the city's building code.",
+                "Referencias: NBR 9050, NBR 15575-1 e IBGE; áreas y ventanas varían según el código de obras del municipio.",
+                "Références : NBR 9050, NBR 15575-1 et IBGE ; surfaces et fenêtres varient selon le code de la construction de la commune.",
+                "Quellen: NBR 9050, NBR 15575-1 und IBGE; Flächen und Fenster richten sich nach der städtischen Bauordnung.",
+            ]
+        }
         " · luz" => [" · light", " · luz", " · lumière", " · Licht"],
         "(cópia)" => ["(copy)", "(copia)", "(copie)", "(Kopie)"],
         "Abrir" => ["Open", "Abrir", "Ouvrir", "Öffnen"],
-        "Abrir (Ctrl+O)" => ["Open (Ctrl+O)", "Abrir (Ctrl+O)", "Ouvrir (Ctrl+O)", "Öffnen (Strg+O)"],
+        "Abrir (Ctrl+O)" => [
+            "Open (Ctrl+O)",
+            "Abrir (Ctrl+O)",
+            "Ouvrir (Ctrl+O)",
+            "Öffnen (Strg+O)",
+        ],
         "Abrir link" => ["Open link", "Abrir enlace", "Ouvrir le lien", "Link öffnen"],
         "Abrir…" => ["Open…", "Abrir…", "Ouvrir…", "Öffnen…"],
-        "Adicionar texto" => ["Add text", "Añadir texto", "Ajouter du texte", "Text hinzufügen"],
+        "Adicionar texto" => [
+            "Add text",
+            "Añadir texto",
+            "Ajouter du texte",
+            "Text hinzufügen",
+        ],
         "Adicionar um andar acima do mais alto" => [
             "Add a storey above the highest one",
             "Añadir una planta encima de la más alta",
@@ -562,7 +623,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Fio mm²" => ["Wire mm²", "Hilo mm²", "Fil mm²", "Leitung mm²"],
         "Disjuntor" => ["Breaker", "Magnetotérmico", "Disjoncteur", "Sicherung"],
         "DR" => ["RCD", "Diferencial", "Différentiel", "FI"],
-        "Total instalado:" => ["Installed total:", "Total instalado:", "Total installé :", "Installiert gesamt:"],
+        "Total instalado:" => [
+            "Installed total:",
+            "Total instalado:",
+            "Total installé :",
+            "Installiert gesamt:",
+        ],
         "Nada a apontar." => [
             "Nothing to point out.",
             "Nada que señalar.",
@@ -597,12 +663,14 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Envoyer les rapports d'erreur",
             "Fehlerberichte senden",
         ],
-        "Falhas e notas de uso vão para os desenvolvedores, sem o seu projeto, sem IP e sem nome da máquina." => [
-            "Crashes and usage notes go to the developers, without your project, your IP or your machine's name.",
-            "Los fallos y las notas de uso van a los desarrolladores, sin su proyecto, sin IP y sin el nombre de la máquina.",
-            "Les plantages et les notes d'usage vont aux développeurs, sans votre projet, sans IP ni nom de machine.",
-            "Abstürze und Nutzungshinweise gehen an die Entwickler, ohne Ihr Projekt, Ihre IP oder den Namen Ihres Rechners.",
-        ],
+        "Falhas e notas de uso vão para os desenvolvedores, sem o seu projeto, sem IP e sem nome da máquina." => {
+            [
+                "Crashes and usage notes go to the developers, without your project, your IP or your machine's name.",
+                "Los fallos y las notas de uso van a los desarrolladores, sin su proyecto, sin IP y sin el nombre de la máquina.",
+                "Les plantages et les notes d'usage vont aux développeurs, sans votre projet, sans IP ni nom de machine.",
+                "Abstürze und Nutzungshinweise gehen an die Entwickler, ohne Ihr Projekt, Ihre IP oder den Namen Ihres Rechners.",
+            ]
+        }
         "Ajustes…" => ["Settings…", "Ajustes…", "Réglages…", "Einstellungen…"],
         "Alinhamento" => ["Alignment", "Alineación", "Alignement", "Ausrichtung"],
         "Altura" => ["Height", "Altura", "Hauteur", "Höhe"],
@@ -625,7 +693,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Soutenir sur Buy Me a Coffee",
             "Auf Buy Me a Coffee unterstützen",
         ],
-        "Abrir o GitHub" => ["Open GitHub", "Abrir GitHub", "Ouvrir GitHub", "GitHub öffnen"],
+        "Abrir o GitHub" => [
+            "Open GitHub",
+            "Abrir GitHub",
+            "Ouvrir GitHub",
+            "GitHub öffnen",
+        ],
         "Agora não" => ["Not now", "Ahora no", "Pas maintenant", "Jetzt nicht"],
         "Nova versão {} disponível" => [
             "New version {} available",
@@ -639,26 +712,35 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Beaucoup de gens utilisent 3D New Era AI chaque jour, mais presque personne ne soutient le projet.",
             "Viele nutzen 3D New Era AI täglich, aber fast niemand unterstützt das Projekt.",
         ],
-        "As IAs que usam a ferramenta enviam sozinhas relatos de problemas e sugestões de melhoria, e eles chegam em grande número. Quero corrigir todos, mas me falta tempo e dinheiro para pagar as ferramentas de IA e os tokens que esse trabalho exige." => [
-            "The AIs that use the tool send problem reports and improvement suggestions on their own, and they arrive in large numbers. I want to fix them all, but I lack the time and the money to pay for the AI tools and tokens this work takes.",
-            "Las IA que usan la herramienta envían solas reportes de problemas y sugerencias de mejora, y llegan en gran número. Quiero corregirlos todos, pero me falta tiempo y dinero para pagar las herramientas de IA y los tokens que este trabajo exige.",
-            "Les IA qui utilisent l'outil envoient d'elles-mêmes des rapports de problèmes et des suggestions d'amélioration, et ils arrivent en grand nombre. Je veux tous les corriger, mais il me manque le temps et l'argent pour payer les outils d'IA et les tokens que ce travail demande.",
-            "Die KIs, die das Werkzeug nutzen, schicken von selbst Fehlerberichte und Verbesserungsvorschläge, und sie kommen in großer Zahl. Ich möchte sie alle beheben, aber mir fehlen Zeit und Geld für die KI-Werkzeuge und Tokens, die diese Arbeit braucht.",
-        ],
+        "As IAs que usam a ferramenta enviam sozinhas relatos de problemas e sugestões de melhoria, e eles chegam em grande número. Quero corrigir todos, mas me falta tempo e dinheiro para pagar as ferramentas de IA e os tokens que esse trabalho exige." => {
+            [
+                "The AIs that use the tool send problem reports and improvement suggestions on their own, and they arrive in large numbers. I want to fix them all, but I lack the time and the money to pay for the AI tools and tokens this work takes.",
+                "Las IA que usan la herramienta envían solas reportes de problemas y sugerencias de mejora, y llegan en gran número. Quiero corregirlos todos, pero me falta tiempo y dinero para pagar las herramientas de IA y los tokens que este trabajo exige.",
+                "Les IA qui utilisent l'outil envoient d'elles-mêmes des rapports de problèmes et des suggestions d'amélioration, et ils arrivent en grand nombre. Je veux tous les corriger, mais il me manque le temps et l'argent pour payer les outils d'IA et les tokens que ce travail demande.",
+                "Die KIs, die das Werkzeug nutzen, schicken von selbst Fehlerberichte und Verbesserungsvorschläge, und sie kommen in großer Zahl. Ich möchte sie alle beheben, aber mir fehlen Zeit und Geld für die KI-Werkzeuge und Tokens, die diese Arbeit braucht.",
+            ]
+        }
         "Se a ferramenta é útil para você, considere apoiar no Buy Me a Coffee." => [
             "If the tool is useful to you, please consider supporting it on Buy Me a Coffee.",
             "Si la herramienta te resulta útil, considera apoyarla en Buy Me a Coffee.",
             "Si l'outil vous est utile, pensez à le soutenir sur Buy Me a Coffee.",
             "Wenn das Werkzeug nützlich ist, unterstützen Sie es bitte auf Buy Me a Coffee.",
         ],
-        "Também dá para ajudar com código: abra issues e pull requests no GitHub. Todos serão avaliados, e o que for aceito entra na próxima versão." => [
-            "You can also help with code: open issues and pull requests on GitHub. Every one will be reviewed, and what is accepted goes into the next release.",
-            "También puedes ayudar con código: abre issues y pull requests en GitHub. Todos serán evaluados, y lo que se acepte entra en la próxima versión.",
-            "Vous pouvez aussi aider avec du code : ouvrez des issues et des pull requests sur GitHub. Toutes seront examinées, et ce qui est accepté entre dans la prochaine version.",
-            "Sie können auch mit Code helfen: Issues und Pull Requests auf GitHub öffnen. Jedes wird gelesen, und was angenommen wird, kommt in die nächste Version.",
-        ],
+        "Também dá para ajudar com código: abra issues e pull requests no GitHub. Todos serão avaliados, e o que for aceito entra na próxima versão." => {
+            [
+                "You can also help with code: open issues and pull requests on GitHub. Every one will be reviewed, and what is accepted goes into the next release.",
+                "También puedes ayudar con código: abre issues y pull requests en GitHub. Todos serán evaluados, y lo que se acepte entra en la próxima versión.",
+                "Vous pouvez aussi aider avec du code : ouvrez des issues et des pull requests sur GitHub. Toutes seront examinées, et ce qui est accepté entre dans la prochaine version.",
+                "Sie können auch mit Code helfen: Issues und Pull Requests auf GitHub öffnen. Jedes wird gelesen, und was angenommen wird, kommt in die nächste Version.",
+            ]
+        }
         "Arco" => ["Arc", "Arco", "Arc", "Bogen"],
-        "Arquitetura" => ["Architecture", "Arquitectura", "Architecture", "Architektur"],
+        "Arquitetura" => [
+            "Architecture",
+            "Arquitectura",
+            "Architecture",
+            "Architektur",
+        ],
         "Arquivo" => ["File", "Archivo", "Fichier", "Datei"],
         "Arraste para mover a vista" => [
             "Drag to move the view",
@@ -705,7 +787,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Bildmaßstab kalibrieren",
         ],
         "Cancelar" => ["Cancel", "Cancelar", "Annuler", "Abbrechen"],
-        "Casa e bússola" => ["Home and compass", "Casa y brújula", "Maison et boussole", "Haus und Kompass"],
+        "Casa e bússola" => [
+            "Home and compass",
+            "Casa y brújula",
+            "Maison et boussole",
+            "Haus und Kompass",
+        ],
         "Casa e bússola…" => [
             "Home and compass…",
             "Casa y brújula…",
@@ -720,7 +807,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Quellkatalog",
         ],
         "Centro" => ["Center", "Centro", "Centre", "Mitte"],
-        "Centro (x, y)" => ["Center (x, y)", "Centro (x, y)", "Centre (x, y)", "Mitte (x, y)"],
+        "Centro (x, y)" => [
+            "Center (x, y)",
+            "Centro (x, y)",
+            "Centre (x, y)",
+            "Mitte (x, y)",
+        ],
         "Clique dois pontos de medida conhecida · arraste para posicionar a imagem" => [
             "Click two points of a known distance · drag to place the image",
             "Haga clic en dos puntos de distancia conocida · arrastre para posicionar la imagen",
@@ -733,55 +825,69 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Cliquez, puis cliquez sur le plan pour placer",
             "Klicken, dann im Grundriss klicken zum Platzieren",
         ],
-        "Clique encadeia paredes · digite o comprimento + Enter · Shift desliga o ímã · duplo clique encerra" => [
-            "Clicks chain walls · type a length + Enter · Shift disables magnetism · double-click ends",
-            "El clic encadena paredes · escriba la longitud + Enter · Mayús desactiva el imán · doble clic termina",
-            "Les clics enchaînent les murs · tapez une longueur + Entrée · Maj désactive l'aimant · double-clic termine",
-            "Klicks ketten Wände · Länge tippen + Enter · Umschalt schaltet den Magneten aus · Doppelklick beendet",
-        ],
-        "Clique início e fim, mova para afastar e clique · duplo clique numa parede cota a parede" => [
-            "Click start and end, move to offset and click · double-click a wall to dimension it",
-            "Haga clic en inicio y fin, mueva para separar y haga clic · doble clic en una pared la acota",
-            "Cliquez début et fin, déplacez pour décaler et cliquez · double-clic sur un mur pour le coter",
-            "Anfang und Ende klicken, zum Abstand ziehen und klicken · Doppelklick auf eine Wand bemaßt sie",
-        ],
+        "Clique encadeia paredes · digite o comprimento + Enter · Shift desliga o ímã · duplo clique encerra" => {
+            [
+                "Clicks chain walls · type a length + Enter · Shift disables magnetism · double-click ends",
+                "El clic encadena paredes · escriba la longitud + Enter · Mayús desactiva el imán · doble clic termina",
+                "Les clics enchaînent les murs · tapez une longueur + Entrée · Maj désactive l'aimant · double-clic termine",
+                "Klicks ketten Wände · Länge tippen + Enter · Umschalt schaltet den Magneten aus · Doppelklick beendet",
+            ]
+        }
+        "Clique início e fim, mova para afastar e clique · duplo clique numa parede cota a parede" => {
+            [
+                "Click start and end, move to offset and click · double-click a wall to dimension it",
+                "Haga clic en inicio y fin, mueva para separar y haga clic · doble clic en una pared la acota",
+                "Cliquez début et fin, déplacez pour décaler et cliquez · double-clic sur un mur pour le coter",
+                "Anfang und Ende klicken, zum Abstand ziehen und klicken · Doppelklick auf eine Wand bemaßt sie",
+            ]
+        }
         "Clique onde o texto deve ficar" => [
             "Click where the text goes",
             "Haga clic donde debe quedar el texto",
             "Cliquez à l'endroit où placer le texte",
             "Klicken, wo der Text stehen soll",
         ],
-        "Clique os cantos e duplo clique fecha · duplo clique dentro de paredes detecta o cômodo" => [
-            "Click the corners and double-click to close · double-click inside walls detects the room",
-            "Haga clic en las esquinas y doble clic para cerrar · doble clic dentro de paredes detecta la habitación",
-            "Cliquez les coins et double-cliquez pour fermer · double-clic à l'intérieur des murs détecte la pièce",
-            "Ecken klicken und Doppelklick schließt · Doppelklick in Wänden erkennt den Raum",
-        ],
-        "Clique os pontos e duplo clique encerra · na Elétrica/Hidráulica a linha vira eletroduto/tubulação" => [
-            "Click the points and double-click to end · in Electrical/Plumbing lines become conduits/pipes",
-            "Haga clic en los puntos y doble clic termina · en Eléctrica/Fontanería la línea se vuelve tubo/canalización",
-            "Cliquez les points et double-cliquez pour terminer · en Électricité/Plomberie la ligne devient conduit/tuyau",
-            "Punkte klicken und Doppelklick beendet · in Elektro/Sanitär werden Linien zu Leitungen/Rohren",
-        ],
-        "Clique para posicionar · portas e janelas encaixam na parede mais próxima · Esc cancela" => [
-            "Click to place · doors and windows snap into the nearest wall · Esc cancels",
-            "Haga clic para posicionar · puertas y ventanas encajan en la pared más cercana · Esc cancela",
-            "Cliquez pour placer · portes et fenêtres s'encastrent dans le mur le plus proche · Échap annule",
-            "Klicken zum Platzieren · Türen und Fenster rasten in der nächsten Wand ein · Esc bricht ab",
-        ],
-        "Clique seleciona · Ctrl+clique soma · arraste move · alças editam · duplo clique modifica" => [
-            "Click selects · Ctrl+click adds · drag moves · handles edit · double-click modifies",
-            "El clic selecciona · Ctrl+clic suma · arrastrar mueve · los tiradores editan · doble clic modifica",
-            "Le clic sélectionne · Ctrl+clic ajoute · glisser déplace · les poignées modifient · double-clic édite",
-            "Klick wählt · Strg+Klick fügt hinzu · Ziehen verschiebt · Griffe ändern · Doppelklick öffnet",
-        ],
+        "Clique os cantos e duplo clique fecha · duplo clique dentro de paredes detecta o cômodo" => {
+            [
+                "Click the corners and double-click to close · double-click inside walls detects the room",
+                "Haga clic en las esquinas y doble clic para cerrar · doble clic dentro de paredes detecta la habitación",
+                "Cliquez les coins et double-cliquez pour fermer · double-clic à l'intérieur des murs détecte la pièce",
+                "Ecken klicken und Doppelklick schließt · Doppelklick in Wänden erkennt den Raum",
+            ]
+        }
+        "Clique os pontos e duplo clique encerra · na Elétrica/Hidráulica a linha vira eletroduto/tubulação" => {
+            [
+                "Click the points and double-click to end · in Electrical/Plumbing lines become conduits/pipes",
+                "Haga clic en los puntos y doble clic termina · en Eléctrica/Fontanería la línea se vuelve tubo/canalización",
+                "Cliquez les points et double-cliquez pour terminer · en Électricité/Plomberie la ligne devient conduit/tuyau",
+                "Punkte klicken und Doppelklick beendet · in Elektro/Sanitär werden Linien zu Leitungen/Rohren",
+            ]
+        }
+        "Clique para posicionar · portas e janelas encaixam na parede mais próxima · Esc cancela" => {
+            [
+                "Click to place · doors and windows snap into the nearest wall · Esc cancels",
+                "Haga clic para posicionar · puertas y ventanas encajan en la pared más cercana · Esc cancela",
+                "Cliquez pour placer · portes et fenêtres s'encastrent dans le mur le plus proche · Échap annule",
+                "Klicken zum Platzieren · Türen und Fenster rasten in der nächsten Wand ein · Esc bricht ab",
+            ]
+        }
+        "Clique seleciona · Ctrl+clique soma · arraste move · alças editam · duplo clique modifica" => {
+            [
+                "Click selects · Ctrl+click adds · drag moves · handles edit · double-click modifies",
+                "El clic selecciona · Ctrl+clic suma · arrastrar mueve · los tiradores editan · doble clic modifica",
+                "Le clic sélectionne · Ctrl+clic ajoute · glisser déplace · les poignées modifient · double-clic édite",
+                "Klick wählt · Strg+Klick fügt hinzu · Ziehen verschiebt · Griffe ändern · Doppelklick öffnet",
+            ]
+        }
         "Colar" => ["Paste", "Pegar", "Coller", "Einfügen"],
-        "Comece desenhando paredes (W), importe uma planta como imagem de fundo, ou peça para a IA via MCP." => [
-            "Start by drawing walls (W), import a plan as background image, or ask the AI through MCP.",
-            "Empiece dibujando paredes (W), importe un plano como imagen de fondo o pídalo a la IA vía MCP.",
-            "Commencez par tracer des murs (W), importez un plan en image de fond, ou demandez-le à l'IA via MCP.",
-            "Zuerst Wände zeichnen (W), einen Plan als Hintergrundbild importieren oder die KI über MCP fragen.",
-        ],
+        "Comece desenhando paredes (W), importe uma planta como imagem de fundo, ou peça para a IA via MCP." => {
+            [
+                "Start by drawing walls (W), import a plan as background image, or ask the AI through MCP.",
+                "Empiece dibujando paredes (W), importe un plano como imagen de fondo o pídalo a la IA vía MCP.",
+                "Commencez par tracer des murs (W), importez un plan en image de fond, ou demandez-le à l'IA via MCP.",
+                "Zuerst Wände zeichnen (W), einen Plan als Hintergrundbild importieren oder die KI über MCP fragen.",
+            ]
+        }
         "Comparar" => ["Compare", "Comparar", "Comparer", "Vergleichen"],
         "Comparar as versões" => [
             "Compare versions",
@@ -824,13 +930,48 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Cotes automatiques (ingénierie)",
             "Automatische Maße (Technik)",
         ],
-        "Criar cotas" => ["Create dimensions", "Crear cotas", "Créer des cotes", "Maße anlegen"],
-        "Criar cômodos" => ["Create rooms", "Crear habitaciones", "Créer des pièces", "Räume anlegen"],
-        "Criar foto" => ["Create photo", "Crear foto", "Créer une photo", "Foto erzeugen"],
-        "Criar foto…" => ["Create photo…", "Crear foto…", "Créer une photo…", "Foto erzeugen…"],
-        "Criar vídeo" => ["Create video", "Crear vídeo", "Créer une vidéo", "Video erzeugen"],
-        "Criar vídeo…" => ["Create video…", "Crear vídeo…", "Créer une vidéo…", "Video erzeugen…"],
-        "Pontos do caminho" => ["Path points", "Puntos del recorrido", "Points du parcours", "Pfadpunkte"],
+        "Criar cotas" => [
+            "Create dimensions",
+            "Crear cotas",
+            "Créer des cotes",
+            "Maße anlegen",
+        ],
+        "Criar cômodos" => [
+            "Create rooms",
+            "Crear habitaciones",
+            "Créer des pièces",
+            "Räume anlegen",
+        ],
+        "Criar foto" => [
+            "Create photo",
+            "Crear foto",
+            "Créer une photo",
+            "Foto erzeugen",
+        ],
+        "Criar foto…" => [
+            "Create photo…",
+            "Crear foto…",
+            "Créer une photo…",
+            "Foto erzeugen…",
+        ],
+        "Criar vídeo" => [
+            "Create video",
+            "Crear vídeo",
+            "Créer une vidéo",
+            "Video erzeugen",
+        ],
+        "Criar vídeo…" => [
+            "Create video…",
+            "Crear vídeo…",
+            "Créer une vidéo…",
+            "Video erzeugen…",
+        ],
+        "Pontos do caminho" => [
+            "Path points",
+            "Puntos del recorrido",
+            "Points du parcours",
+            "Pfadpunkte",
+        ],
         "Adicionar ponto atual" => [
             "Add current point",
             "Añadir punto actual",
@@ -843,7 +984,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Activez le visiteur dans la vue 3D",
             "Besucher in der 3D-Ansicht einschalten",
         ],
-        "Órbita aérea" => ["Aerial orbit", "Órbita aérea", "Orbite aérienne", "Orbit von oben"],
+        "Órbita aérea" => [
+            "Aerial orbit",
+            "Órbita aérea",
+            "Orbite aérienne",
+            "Orbit von oben",
+        ],
         "Limpar" => ["Clear", "Limpiar", "Effacer", "Leeren"],
         "Quadros por segundo" => [
             "Frames per second",
@@ -852,7 +998,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Bilder pro Sekunde",
         ],
         "Velocidade" => ["Speed", "Velocidad", "Vitesse", "Geschwindigkeit"],
-        "Gerar vídeo…" => ["Render video…", "Generar vídeo…", "Générer la vidéo…", "Video rendern…"],
+        "Gerar vídeo…" => [
+            "Render video…",
+            "Generar vídeo…",
+            "Générer la vidéo…",
+            "Video rendern…",
+        ],
         "Vídeo salvo em" => [
             "Video saved to",
             "Vídeo guardado en",
@@ -867,7 +1018,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Sonne aus Kompass und Uhrzeit",
         ],
         "Vista 3D" => ["3D view", "Vista 3D", "Vue 3D", "3D-Ansicht"],
-        "Mostrar em 3D" => ["Show in 3D", "Mostrar en 3D", "Afficher en 3D", "In 3D zeigen"],
+        "Mostrar em 3D" => [
+            "Show in 3D",
+            "Mostrar en 3D",
+            "Afficher en 3D",
+            "In 3D zeigen",
+        ],
         "Inclinação" => ["Tilt", "Inclinación", "Inclinaison", "Neigung"],
         "Deitado" => ["Lying", "Tumbado", "Couché", "Liegend"],
         "Em pé" => ["Standing", "De pie", "Debout", "Stehend"],
@@ -898,7 +1054,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Pastas" => ["Folders", "Carpetas", "Dossiers", "Ordner"],
         "Rodando" => ["Running", "En ejecución", "En cours", "Läuft"],
         "concluído" => ["done", "terminado", "terminé", "fertig"],
-        "Acompanha as paredes" => ["Follows the walls", "Sigue las paredes", "Suit les murs", "Folgt den Wänden"],
+        "Acompanha as paredes" => [
+            "Follows the walls",
+            "Sigue las paredes",
+            "Suit les murs",
+            "Folgt den Wänden",
+        ],
         "O contorno é detectado pelas paredes e divisores e se ajusta quando eles mudam" => [
             "The outline is detected from walls and dividers and adjusts when they change",
             "El contorno se detecta por las paredes y los divisores y se ajusta cuando cambian",
@@ -906,17 +1067,37 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Der Umriss kommt aus Wänden und Trennern und passt sich an, wenn sie sich ändern",
         ],
         "Ambientes" => ["Rooms", "Ambientes", "Espaces", "Räume"],
-        "Divisor de ambiente" => ["Room divider", "Divisor de ambiente", "Séparation d'espace", "Raumtrenner"],
+        "Divisor de ambiente" => [
+            "Room divider",
+            "Divisor de ambiente",
+            "Séparation d'espace",
+            "Raumtrenner",
+        ],
         "Separa ambientes sem parede (ex.: sala e jantar integrados)" => [
             "Separates rooms without a wall (e.g. open living and dining)",
             "Separa ambientes sin pared (p. ej.: salón y comedor integrados)",
             "Sépare des espaces sans mur (ex. : salon et salle à manger ouverts)",
             "Trennt Räume ohne Wand (z. B. offenes Wohnen und Essen)",
         ],
-        "Escala vertical" => ["Vertical scale", "Escala vertical", "Échelle verticale", "Vertikaler Maßstab"],
+        "Escala vertical" => [
+            "Vertical scale",
+            "Escala vertical",
+            "Échelle verticale",
+            "Vertikaler Maßstab",
+        ],
         "Diferente" => ["Different", "Diferente", "Différent", "Anders"],
-        "Criar paredes" => ["Create walls", "Crear paredes", "Créer des murs", "Wände anlegen"],
-        "Curva suave" => ["Smooth curve", "Curva suave", "Courbe douce", "Weiche Kurve"],
+        "Criar paredes" => [
+            "Create walls",
+            "Crear paredes",
+            "Créer des murs",
+            "Wände anlegen",
+        ],
+        "Curva suave" => [
+            "Smooth curve",
+            "Curva suave",
+            "Courbe douce",
+            "Weiche Kurve",
+        ],
         "Cômodos" => ["Rooms", "Habitaciones", "Pièces", "Räume"],
         "Da sua biblioteca de modelos. Clique para pôr no centro da planta" => [
             "From your model library. Click to put it in the middle of the plan",
@@ -926,9 +1107,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Descartar" => ["Discard", "Descartar", "Abandonner", "Verwerfen"],
         "Descrição" => ["Description", "Descripción", "Description", "Beschreibung"],
-        "Desenhar linhas" => ["Draw lines", "Dibujar líneas", "Tracer des lignes", "Linien zeichnen"],
+        "Desenhar linhas" => [
+            "Draw lines",
+            "Dibujar líneas",
+            "Tracer des lignes",
+            "Linien zeichnen",
+        ],
         "Desfazer" => ["Undo", "Deshacer", "Annuler", "Rückgängig"],
-        "Desfazer (Ctrl+Z)" => ["Undo (Ctrl+Z)", "Deshacer (Ctrl+Z)", "Annuler (Ctrl+Z)", "Rückgängig (Strg+Z)"],
+        "Desfazer (Ctrl+Z)" => [
+            "Undo (Ctrl+Z)",
+            "Deshacer (Ctrl+Z)",
+            "Annuler (Ctrl+Z)",
+            "Rückgängig (Strg+Z)",
+        ],
         "Desfazer · Refazer (inclusive o que a IA fez)" => [
             "Undo · Redo (including what the AI did)",
             "Deshacer · Rehacer (incluso lo que hizo la IA)",
@@ -955,7 +1146,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Direita" => ["Right", "Derecha", "Droite", "Rechts"],
         "Disco" => ["Disc", "Disco", "Disque", "Scheibe"],
-        "Distância real" => ["Real distance", "Distancia real", "Distance réelle", "Echte Distanz"],
+        "Distância real" => [
+            "Real distance",
+            "Distancia real",
+            "Distance réelle",
+            "Echte Distanz",
+        ],
         "Dividir parede ao meio" => [
             "Split wall in half",
             "Dividir la pared por la mitad",
@@ -984,9 +1180,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Duplo clique" => ["Double-click", "Doble clic", "Double-clic", "Doppelklick"],
         "Editar" => ["Edit", "Editar", "Modifier", "Bearbeiten"],
-        "Editar andar…" => ["Edit storey…", "Editar planta…", "Modifier l'étage…", "Geschoss bearbeiten…"],
+        "Editar andar…" => [
+            "Edit storey…",
+            "Editar planta…",
+            "Modifier l'étage…",
+            "Geschoss bearbeiten…",
+        ],
         "Elevação" => ["Elevation", "Elevación", "Élévation", "Höhe über Fußboden"],
-        "Elevação do piso" => ["Floor elevation", "Elevación del suelo", "Niveau du sol", "Fußbodenhöhe"],
+        "Elevação do piso" => [
+            "Floor elevation",
+            "Elevación del suelo",
+            "Niveau du sol",
+            "Fußbodenhöhe",
+        ],
         "Elétrica" => ["Electrical", "Eléctrica", "Électricité", "Elektro"],
         "Elétrica (tomadas, luz, cabos)" => [
             "Electrical (outlets, lights, cables)",
@@ -1000,9 +1206,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Termine les murs · ferme/détecte la pièce · cote le mur · modifie",
             "Beendet Wände · schließt/erkennt Raum · bemaßt Wand · ändert",
         ],
-        "Enquadrar (Ctrl+0)" => ["Frame (Ctrl+0)", "Encuadrar (Ctrl+0)", "Cadrer (Ctrl+0)", "Einpassen (Strg+0)"],
+        "Enquadrar (Ctrl+0)" => [
+            "Frame (Ctrl+0)",
+            "Encuadrar (Ctrl+0)",
+            "Cadrer (Ctrl+0)",
+            "Einpassen (Strg+0)",
+        ],
         "Enquadrar 3D" => ["Frame 3D", "Encuadrar 3D", "Cadrer la 3D", "3D einpassen"],
-        "Enquadrar planta" => ["Frame plan", "Encuadrar plano", "Cadrer le plan", "Grundriss einpassen"],
+        "Enquadrar planta" => [
+            "Frame plan",
+            "Encuadrar plano",
+            "Cadrer le plan",
+            "Grundriss einpassen",
+        ],
         "Escala" => ["Scale", "Escala", "Échelle", "Maßstab"],
         "Escala calibrada. Arraste para posicionar a imagem ou troque de ferramenta." => [
             "Scale calibrated. Drag to place the image or switch tools.",
@@ -1027,12 +1243,37 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Estilo" => ["Style", "Estilo", "Style", "Stil"],
         "Excluir" => ["Delete", "Eliminar", "Supprimer", "Löschen"],
-        "Excluir andar" => ["Delete storey", "Eliminar planta", "Supprimer l'étage", "Geschoss löschen"],
+        "Excluir andar" => [
+            "Delete storey",
+            "Eliminar planta",
+            "Supprimer l'étage",
+            "Geschoss löschen",
+        ],
         "Exibir" => ["Show", "Ver", "Afficher", "Anzeigen"],
-        "Exportar 3D" => ["Export 3D", "Exportar 3D", "Exporter la 3D", "3D exportieren"],
-        "Export walls" => ["Export walls", "Exportar paredes", "Exporter les murs", "Wände exportieren"],
-        "Exportar paredes" => ["Export walls", "Exportar paredes", "Exporter les murs", "Wände exportieren"],
-        "Exportar planta" => ["Export plan", "Exportar plano", "Exporter le plan", "Grundriss exportieren"],
+        "Exportar 3D" => [
+            "Export 3D",
+            "Exportar 3D",
+            "Exporter la 3D",
+            "3D exportieren",
+        ],
+        "Export walls" => [
+            "Export walls",
+            "Exportar paredes",
+            "Exporter les murs",
+            "Wände exportieren",
+        ],
+        "Exportar paredes" => [
+            "Export walls",
+            "Exportar paredes",
+            "Exporter les murs",
+            "Wände exportieren",
+        ],
+        "Exportar planta" => [
+            "Export plan",
+            "Exportar plano",
+            "Exporter le plan",
+            "Grundriss exportieren",
+        ],
         "CSV (spreadsheet)…" => [
             "CSV (spreadsheet)…",
             "CSV (hoja de cálculo)…",
@@ -1049,20 +1290,37 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "JSON…" => ["JSON…", "JSON…", "JSON…", "JSON…"],
         "Fechada" => ["Closed", "Cerrada", "Fermée", "Geschlossen"],
         "Fechar" => ["Close", "Cerrar", "Fermer", "Schließen"],
-        "Fechar versão" => ["Close version", "Cerrar versión", "Fermer la version", "Version schließen"],
+        "Fechar versão" => [
+            "Close version",
+            "Cerrar versión",
+            "Fermer la version",
+            "Version schließen",
+        ],
         "Fim" => ["End", "Fin", "Fin", "Ende"],
         "Fim (x, y)" => ["End (x, y)", "Fin (x, y)", "Fin (x, y)", "Ende (x, y)"],
         "Grupo" => ["Group", "Grupo", "Groupe", "Gruppe"],
         "Hidráulica" => ["Plumbing", "Fontanería", "Plomberie", "Sanitär"],
-        "Hora do dia" => ["Time of day", "Hora del día", "Heure de la journée", "Tageszeit"],
-        "Imagem" => ["Image", "Imagen", "Image", "Bild"],
-        "Imagem de fundo" => ["Background image", "Imagen de fondo", "Image de fond", "Hintergrundbild"],
-        "Imagem importada. Clique em dois pontos de medida conhecida para calibrar; arraste para posicionar." => [
-            "Image imported. Click two points of a known distance to calibrate; drag to place.",
-            "Imagen importada. Haga clic en dos puntos de distancia conocida para calibrar; arrastre para posicionar.",
-            "Image importée. Cliquez deux points d'une distance connue pour calibrer ; faites glisser pour placer.",
-            "Bild importiert. Zwei Punkte mit bekanntem Abstand klicken zum Kalibrieren; ziehen zum Legen.",
+        "Hora do dia" => [
+            "Time of day",
+            "Hora del día",
+            "Heure de la journée",
+            "Tageszeit",
         ],
+        "Imagem" => ["Image", "Imagen", "Image", "Bild"],
+        "Imagem de fundo" => [
+            "Background image",
+            "Imagen de fondo",
+            "Image de fond",
+            "Hintergrundbild",
+        ],
+        "Imagem importada. Clique em dois pontos de medida conhecida para calibrar; arraste para posicionar." => {
+            [
+                "Image imported. Click two points of a known distance to calibrate; drag to place.",
+                "Imagen importada. Haga clic en dos puntos de distancia conocida para calibrar; arrastre para posicionar.",
+                "Image importée. Cliquez deux points d'une distance connue pour calibrer ; faites glisser pour placer.",
+                "Bild importiert. Zwei Punkte mit bekanntem Abstand klicken zum Kalibrieren; ziehen zum Legen.",
+            ]
+        }
         "Imagem…" => ["Image…", "Imagen…", "Image…", "Bild…"],
         "Imagens" => ["Images", "Imágenes", "Images", "Bilder"],
         "Importar imagem de fundo" => [
@@ -1078,9 +1336,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "3D-Modell importieren…",
         ],
         "Importar…" => ["Import…", "Importar…", "Importer…", "Importieren…"],
-        "Informações" => ["Information", "Información", "Informations", "Informationen"],
+        "Informações" => [
+            "Information",
+            "Información",
+            "Informations",
+            "Informationen",
+        ],
         "Início" => ["Start", "Inicio", "Début", "Anfang"],
-        "Início (x, y)" => ["Start (x, y)", "Inicio (x, y)", "Début (x, y)", "Anfang (x, y)"],
+        "Início (x, y)" => [
+            "Start (x, y)",
+            "Inicio (x, y)",
+            "Début (x, y)",
+            "Anfang (x, y)",
+        ],
         "Itálico" => ["Italic", "Cursiva", "Italique", "Kursiv"],
         "Lado direito" => ["Right side", "Lado derecho", "Côté droit", "Rechte Seite"],
         "Lado esquerdo" => ["Left side", "Lado izquierdo", "Côté gauche", "Linke Seite"],
@@ -1107,9 +1375,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Proportionen halten",
         ],
         "Marca" => ["Brand", "Marca", "Marque", "Marke"],
-        "Me paga um café" => ["Buy me a coffee", "Invítame un café", "Offre-moi un café", "Buy me a coffee"],
+        "Me paga um café" => [
+            "Buy me a coffee",
+            "Invítame un café",
+            "Offre-moi un café",
+            "Buy me a coffee",
+        ],
         "Medida" => ["Measure", "Medida", "Mesure", "Messen"],
-        "Minha biblioteca" => ["My library", "Mi biblioteca", "Ma bibliothèque", "Meine Bibliothek"],
+        "Minha biblioteca" => [
+            "My library",
+            "Mi biblioteca",
+            "Ma bibliothèque",
+            "Meine Bibliothek",
+        ],
         "Modelo" => ["Model", "Modelo", "Modèle", "Modell"],
         "Modelo da biblioteca posicionado. Arraste para o lugar." => [
             "Library model placed. Drag it into place.",
@@ -1124,12 +1402,42 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Modell importiert. Größen mit Enter oder den Griffen anpassen.",
         ],
         "Modelos 3D" => ["3D models", "Modelos 3D", "Modèles 3D", "3D-Modelle"],
-        "Modificar andar" => ["Modify storey", "Modificar planta", "Modifier l'étage", "Geschoss ändern"],
-        "Modificar cota" => ["Modify dimension", "Modificar cota", "Modifier la cote", "Maß ändern"],
-        "Modificar cômodo" => ["Modify room", "Modificar habitación", "Modifier la pièce", "Raum ändern"],
-        "Modificar linha" => ["Modify line", "Modificar línea", "Modifier la ligne", "Linie ändern"],
-        "Modificar parede" => ["Modify wall", "Modificar pared", "Modifier le mur", "Wand ändern"],
-        "Modificar texto" => ["Modify text", "Modificar texto", "Modifier le texte", "Text ändern"],
+        "Modificar andar" => [
+            "Modify storey",
+            "Modificar planta",
+            "Modifier l'étage",
+            "Geschoss ändern",
+        ],
+        "Modificar cota" => [
+            "Modify dimension",
+            "Modificar cota",
+            "Modifier la cote",
+            "Maß ändern",
+        ],
+        "Modificar cômodo" => [
+            "Modify room",
+            "Modificar habitación",
+            "Modifier la pièce",
+            "Raum ändern",
+        ],
+        "Modificar linha" => [
+            "Modify line",
+            "Modificar línea",
+            "Modifier la ligne",
+            "Linie ändern",
+        ],
+        "Modificar parede" => [
+            "Modify wall",
+            "Modificar pared",
+            "Modifier le mur",
+            "Wand ändern",
+        ],
+        "Modificar texto" => [
+            "Modify text",
+            "Modificar texto",
+            "Modifier le texte",
+            "Text ändern",
+        ],
         "Modificar · Excluir · Cancelar" => [
             "Modify · Delete · Cancel",
             "Modificar · Eliminar · Cancelar",
@@ -1137,14 +1445,24 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Ändern · Löschen · Abbrechen",
         ],
         "Modificar…" => ["Modify…", "Modificar…", "Modifier…", "Ändern…"],
-        "Mostrar bússola" => ["Show compass", "Mostrar brújula", "Afficher la boussole", "Kompass zeigen"],
+        "Mostrar bússola" => [
+            "Show compass",
+            "Mostrar brújula",
+            "Afficher la boussole",
+            "Kompass zeigen",
+        ],
         "Move a seleção 1 cm (10 cm)" => [
             "Moves the selection 1 cm (10 cm)",
             "Mueve la selección 1 cm (10 cm)",
             "Déplace la sélection de 1 cm (10 cm)",
             "Verschiebt die Auswahl um 1 cm (10 cm)",
         ],
-        "Mover vista" => ["Pan view", "Mover vista", "Déplacer la vue", "Ansicht verschieben"],
+        "Mover vista" => [
+            "Pan view",
+            "Mover vista",
+            "Déplacer la vue",
+            "Ansicht verschieben",
+        ],
         "Máxima" => ["Best", "Máxima", "Maximale", "Beste"],
         "Móveis" => ["Furniture", "Muebles", "Mobilier", "Möbel"],
         "Móveis na planta" => [
@@ -1153,7 +1471,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Mobilier sur le plan",
             "Möbel im Grundriss",
         ],
-        "Nada encontrado." => ["Nothing found.", "No se encontró nada.", "Aucun résultat.", "Nichts gefunden."],
+        "Nada encontrado." => [
+            "Nothing found.",
+            "No se encontró nada.",
+            "Aucun résultat.",
+            "Nichts gefunden.",
+        ],
         "Negrito" => ["Bold", "Negrita", "Gras", "Fett"],
         "Nenhum espaço fechado por paredes aqui" => [
             "No space enclosed by walls here",
@@ -1169,7 +1492,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Keine gespeicherten Blickpunkte",
         ],
         "Nome" => ["Name", "Nombre", "Nom", "Name"],
-        "Nome do projeto" => ["Project name", "Nombre del proyecto", "Nom du projet", "Projektname"],
+        "Nome do projeto" => [
+            "Project name",
+            "Nombre del proyecto",
+            "Nom du projet",
+            "Projektname",
+        ],
         "Norte" => ["North", "Norte", "Nord", "Norden"],
         "Nova versão da planta" => [
             "New plan version",
@@ -1184,7 +1512,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Neue leere Version",
         ],
         "Novo" => ["New", "Nuevo", "Nouveau", "Neu"],
-        "Novo (Ctrl+N)" => ["New (Ctrl+N)", "Nuevo (Ctrl+N)", "Nouveau (Ctrl+N)", "Neu (Strg+N)"],
+        "Novo (Ctrl+N)" => [
+            "New (Ctrl+N)",
+            "Nuevo (Ctrl+N)",
+            "Nouveau (Ctrl+N)",
+            "Neu (Strg+N)",
+        ],
         "Níveis na mesma elevação funcionam como layouts alternativos" => [
             "Levels at the same elevation work as alternative layouts",
             "Los niveles a la misma elevación funcionan como diseños alternativos",
@@ -1267,7 +1600,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Piso" => ["Floor", "Suelo", "Sol", "Boden"],
         "Planta" => ["Plan", "Plano", "Plan", "Grundriss"],
         "Pontilhado" => ["Dotted", "Punteado", "Pointillé", "Gepunktet"],
-        "Posição (x, y)" => ["Position (x, y)", "Posición (x, y)", "Position (x, y)", "Position (x, y)"],
+        "Posição (x, y)" => [
+            "Position (x, y)",
+            "Posición (x, y)",
+            "Position (x, y)",
+            "Position (x, y)",
+        ],
         "Potência da luz" => [
             "Light power",
             "Potencia de la luz",
@@ -1289,7 +1627,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Projets (3D New Era AI, Sweet Home 3D)",
             "Projekte (3D New Era AI, Sweet Home 3D)",
         ],
-        "Pé-direito" => ["Ceiling height", "Altura libre", "Hauteur sous plafond", "Raumhöhe"],
+        "Pé-direito" => [
+            "Ceiling height",
+            "Altura libre",
+            "Hauteur sous plafond",
+            "Raumhöhe",
+        ],
         "Qualidade" => ["Quality", "Calidad", "Qualité", "Qualität"],
         "Quantitativos" => ["Quantities", "Mediciones", "Quantitatifs", "Mengen"],
         "Rascunho" => ["Draft", "Borrador", "Brouillon", "Entwurf"],
@@ -1308,7 +1651,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Références des pièces",
             "Raumverzeichnis",
         ],
-        "Remover imagem" => ["Remove image", "Quitar imagen", "Retirer l'image", "Bild entfernen"],
+        "Remover imagem" => [
+            "Remove image",
+            "Quitar imagen",
+            "Retirer l'image",
+            "Bild entfernen",
+        ],
         "Renderizar" => ["Render", "Renderizar", "Rendu", "Rendern"],
         "Renomear" => ["Rename", "Renombrar", "Renommer", "Umbenennen"],
         "Rotação" => ["Rotation", "Rotación", "Rotation", "Drehung"],
@@ -1320,15 +1668,30 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Sair" => ["Quit", "Salir", "Quitter", "Beenden"],
         "Salvar" => ["Save", "Guardar", "Enregistrer", "Speichern"],
-        "Salvar (Ctrl+S)" => ["Save (Ctrl+S)", "Guardar (Ctrl+S)", "Enregistrer (Ctrl+S)", "Speichern (Strg+S)"],
-        "Salvar PNG…" => ["Save PNG…", "Guardar PNG…", "Enregistrer en PNG…", "PNG speichern…"],
+        "Salvar (Ctrl+S)" => [
+            "Save (Ctrl+S)",
+            "Guardar (Ctrl+S)",
+            "Enregistrer (Ctrl+S)",
+            "Speichern (Strg+S)",
+        ],
+        "Salvar PNG…" => [
+            "Save PNG…",
+            "Guardar PNG…",
+            "Enregistrer en PNG…",
+            "PNG speichern…",
+        ],
         "Salvar alterações?" => [
             "Save changes?",
             "¿Guardar los cambios?",
             "Enregistrer les modifications ?",
             "Änderungen speichern?",
         ],
-        "Salvar como…" => ["Save as…", "Guardar como…", "Enregistrer sous…", "Speichern unter…"],
+        "Salvar como…" => [
+            "Save as…",
+            "Guardar como…",
+            "Enregistrer sous…",
+            "Speichern unter…",
+        ],
         "Salvar ponto de vista" => [
             "Save point of view",
             "Guardar punto de vista",
@@ -1342,7 +1705,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Scrollen · Mitteltaste · F",
         ],
         "Selecionar" => ["Select", "Seleccionar", "Sélectionner", "Auswählen"],
-        "Selecionar tudo" => ["Select all", "Seleccionar todo", "Tout sélectionner", "Alles auswählen"],
+        "Selecionar tudo" => [
+            "Select all",
+            "Seleccionar todo",
+            "Tout sélectionner",
+            "Alles auswählen",
+        ],
         "Selecionar · Mover vista · Paredes · Cômodos · Cotas · Texto" => [
             "Select · Pan · Walls · Rooms · Dimensions · Text",
             "Seleccionar · Mover vista · Paredes · Habitaciones · Cotas · Texto",
@@ -1352,11 +1720,36 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Sem acabamento" => ["No finish", "Sin acabado", "Sans finition", "Ohne Belag"],
         "Sem nome" => ["Unnamed", "Sin nombre", "Sans nom", "Ohne Namen"],
         "Sem seta" => ["No arrow", "Sin flecha", "Sans flèche", "Kein Pfeil"],
-        "Seta aberta" => ["Open arrow", "Flecha abierta", "Flèche ouverte", "Offener Pfeil"],
-        "Seta cheia" => ["Filled arrow", "Flecha rellena", "Flèche pleine", "Gefüllter Pfeil"],
-        "Setas (+Shift)" => ["Arrows (+Shift)", "Flechas (+Mayús)", "Flèches (+Maj)", "Pfeile (+Umschalt)"],
-        "Shift (segurado)" => ["Shift (held)", "Mayús (mantenido)", "Maj (maintenue)", "Umschalt (gehalten)"],
-        "Sweet Home 3D" => ["Sweet Home 3D", "Sweet Home 3D", "Sweet Home 3D", "Sweet Home 3D"],
+        "Seta aberta" => [
+            "Open arrow",
+            "Flecha abierta",
+            "Flèche ouverte",
+            "Offener Pfeil",
+        ],
+        "Seta cheia" => [
+            "Filled arrow",
+            "Flecha rellena",
+            "Flèche pleine",
+            "Gefüllter Pfeil",
+        ],
+        "Setas (+Shift)" => [
+            "Arrows (+Shift)",
+            "Flechas (+Mayús)",
+            "Flèches (+Maj)",
+            "Pfeile (+Umschalt)",
+        ],
+        "Shift (segurado)" => [
+            "Shift (held)",
+            "Mayús (mantenido)",
+            "Maj (maintenue)",
+            "Umschalt (gehalten)",
+        ],
+        "Sweet Home 3D" => [
+            "Sweet Home 3D",
+            "Sweet Home 3D",
+            "Sweet Home 3D",
+            "Sweet Home 3D",
+        ],
         "Símbolos arquitetônicos" => [
             "Architectural symbols",
             "Símbolos arquitectónicos",
@@ -1369,9 +1762,19 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Tipo" => ["Type", "Tipo", "Type", "Typ"],
         "Tracejado" => ["Dashed", "Discontinuo", "Tirets", "Gestrichelt"],
         "Traço" => ["Dash", "Raya", "Tiret", "Strich"],
-        "Traço e dois pontos" => ["Dash dot dot", "Raya y dos puntos", "Tiret point point", "Strich Punkt Punkt"],
+        "Traço e dois pontos" => [
+            "Dash dot dot",
+            "Raya y dos puntos",
+            "Tiret point point",
+            "Strich Punkt Punkt",
+        ],
         "Traço e ponto" => ["Dash dot", "Raya y punto", "Tiret point", "Strich Punkt"],
-        "Térreo" => ["Ground floor", "Planta baja", "Rez-de-chaussée", "Erdgeschoss"],
+        "Térreo" => [
+            "Ground floor",
+            "Planta baja",
+            "Rez-de-chaussée",
+            "Erdgeschoss",
+        ],
         "{}º andar" => ["Floor {}", "Planta {}", "Étage {}", "{}. Obergeschoss"],
         "Unidade" => ["Unit", "Unidad", "Unité", "Einheit"],
         "Unir paredes selecionadas" => [
@@ -1389,12 +1792,14 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Ver" => ["View", "Ver", "Affichage", "Ansicht"],
         "Versão" => ["Version", "Versión", "Version", "Version"],
         "Visitante" => ["Visitor", "Visitante", "Visiteur", "Besucher"],
-        "Visitante — arraste: olhar · W/A/S/D ou setas: andar · Scroll: avançar · Esc: visão aérea" => [
-            "Visitor — drag: look · W/A/S/D or arrows: walk · Scroll: forward · Esc: aerial view",
-            "Visitante — arrastrar: mirar · W/A/S/D o flechas: andar · Rueda: avanzar · Esc: vista aérea",
-            "Visiteur — glisser : regarder · W/A/S/D ou flèches : marcher · Molette : avancer · Échap : vue aérienne",
-            "Besucher — ziehen: umsehen · W/A/S/D oder Pfeile: gehen · Scrollen: vor · Esc: Vogelperspektive",
-        ],
+        "Visitante — arraste: olhar · W/A/S/D ou setas: andar · Scroll: avançar · Esc: visão aérea" => {
+            [
+                "Visitor — drag: look · W/A/S/D or arrows: walk · Scroll: forward · Esc: aerial view",
+                "Visitante — arrastrar: mirar · W/A/S/D o flechas: andar · Rueda: avanzar · Esc: vista aérea",
+                "Visiteur — glisser : regarder · W/A/S/D ou flèches : marcher · Molette : avancer · Échap : vue aérienne",
+                "Besucher — ziehen: umsehen · W/A/S/D oder Pfeile: gehen · Scrollen: vor · Esc: Vogelperspektive",
+            ]
+        }
         "Vista de cima de todos" => [
             "Top views for all",
             "Vista superior de todos",
@@ -1407,12 +1812,22 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "La vue 3D nécessite le backend wgpu.",
             "Die 3D-Ansicht braucht das wgpu-Backend.",
         ],
-        "Visão aérea" => ["Aerial view", "Vista aérea", "Vue aérienne", "Vogelperspektive"],
+        "Visão aérea" => [
+            "Aerial view",
+            "Vista aérea",
+            "Vue aérienne",
+            "Vogelperspektive",
+        ],
         "Frente" => ["Front", "Frente", "Face", "Vorn"],
         "Trás" => ["Back", "Detrás", "Arrière", "Hinten"],
         "Topo" => ["Top", "Superior", "Dessus", "Oben"],
         "Visível" => ["Visible", "Visible", "Visible", "Sichtbar"],
-        "Visível no 3D" => ["Visible in 3D", "Visible en 3D", "Visible en 3D", "In 3D sichtbar"],
+        "Visível no 3D" => [
+            "Visible in 3D",
+            "Visible en 3D",
+            "Visible en 3D",
+            "In 3D sichtbar",
+        ],
         "Zoom · mover vista · enquadrar" => [
             "Zoom · pan · frame",
             "Zoom · mover vista · encuadrar",
@@ -1483,8 +1898,18 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Points de vue ({})",
             "Blickpunkte ({})",
         ],
-        "Ponto de vista {}" => ["Point of view {}", "Punto de vista {}", "Point de vue {}", "Blickpunkt {}"],
-        "Salvo em {}" => ["Saved to {}", "Guardado en {}", "Enregistré dans {}", "Gespeichert unter {}"],
+        "Ponto de vista {}" => [
+            "Point of view {}",
+            "Punto de vista {}",
+            "Point de vue {}",
+            "Blickpunkt {}",
+        ],
+        "Salvo em {}" => [
+            "Saved to {}",
+            "Guardado en {}",
+            "Enregistré dans {}",
+            "Gespeichert unter {}",
+        ],
         "⚠ Não foi possível salvar: {}" => [
             "⚠ Could not save: {}",
             "⚠ No se pudo guardar: {}",
@@ -1541,10 +1966,30 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Les points marqués sont distants de {} à l'échelle actuelle.",
             "Die markierten Punkte liegen im aktuellen Maßstab {} auseinander.",
         ],
-        "Fechar “{}”?" => ["Close “{}”?", "¿Cerrar «{}»?", "Fermer « {} » ?", "„{}“ schließen?"],
-        "Excluir “{}”?" => ["Delete “{}”?", "¿Eliminar «{}»?", "Supprimer « {} » ?", "„{}“ löschen?"],
-        "Renderizando… {} s" => ["Rendering… {} s", "Renderizando… {} s", "Rendu… {} s", "Rendern… {} s"],
-        "Pronta em {} s" => ["Ready in {} s", "Lista en {} s", "Prête en {} s", "Fertig in {} s"],
+        "Fechar “{}”?" => [
+            "Close “{}”?",
+            "¿Cerrar «{}»?",
+            "Fermer « {} » ?",
+            "„{}“ schließen?",
+        ],
+        "Excluir “{}”?" => [
+            "Delete “{}”?",
+            "¿Eliminar «{}»?",
+            "Supprimer « {} » ?",
+            "„{}“ löschen?",
+        ],
+        "Renderizando… {} s" => [
+            "Rendering… {} s",
+            "Renderizando… {} s",
+            "Rendu… {} s",
+            "Rendern… {} s",
+        ],
+        "Pronta em {} s" => [
+            "Ready in {} s",
+            "Lista en {} s",
+            "Prête en {} s",
+            "Fertig in {} s",
+        ],
         "Foto salva em {}" => [
             "Photo saved to {}",
             "Foto guardada en {}",
@@ -1557,17 +2002,29 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Noite" => ["Night", "Noche", "Nuit", "Nacht"],
         "Dia" => ["Day", "Día", "Jour", "Tag"],
         "luz" => ["light", "luz", "lumière", "hell"],
-        "Arraste ou dois dedos: girar · Shift: mover · Pinça ou scroll: zoom · F: enquadrar" => [
-            "Drag or two fingers: orbit · Shift: pan · Pinch or scroll: zoom · F: frame",
-            "Arrastrar o dos dedos: girar · Mayús: mover · Pellizco o rueda: zoom · F: encuadrar",
-            "Glisser ou deux doigts : pivoter · Maj : déplacer · Pincer ou molette : zoom · F : cadrer",
-            "Ziehen oder zwei Finger: umkreisen · Umschalt: verschieben · Kneifen oder scrollen: zoomen · F: einpassen",
-        ],
+        "Arraste ou dois dedos: girar · Shift: mover · Pinça ou scroll: zoom · F: enquadrar" => {
+            [
+                "Drag or two fingers: orbit · Shift: pan · Pinch or scroll: zoom · F: frame",
+                "Arrastrar o dos dedos: girar · Mayús: mover · Pellizco o rueda: zoom · F: encuadrar",
+                "Glisser ou deux doigts : pivoter · Maj : déplacer · Pincer ou molette : zoom · F : cadrer",
+                "Ziehen oder zwei Finger: umkreisen · Umschalt: verschieben · Kneifen oder scrollen: zoomen · F: einpassen",
+            ]
+        }
         "Aparência" => ["Look", "Aspecto", "Apparence", "Aussehen"],
         // Every piece of the catalog: what the window calls it, and what it
         // is named when someone drops it on the plan.
-        "Sofá 3 lugares" => ["3-seat sofa", "Sofá de 3 plazas", "Canapé 3 places", "3-Sitzer-Sofa"],
-        "Sofá 2 lugares" => ["2-seat sofa", "Sofá de 2 plazas", "Canapé 2 places", "2-Sitzer-Sofa"],
+        "Sofá 3 lugares" => [
+            "3-seat sofa",
+            "Sofá de 3 plazas",
+            "Canapé 3 places",
+            "3-Sitzer-Sofa",
+        ],
+        "Sofá 2 lugares" => [
+            "2-seat sofa",
+            "Sofá de 2 plazas",
+            "Canapé 2 places",
+            "2-Sitzer-Sofa",
+        ],
         "Sofá em L (chaise)" => [
             "L-shaped sofa (chaise)",
             "Sofá en L (chaise longue)",
@@ -1577,10 +2034,25 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Poltrona" => ["Armchair", "Sillón", "Fauteuil", "Sessel"],
         "Poltrona Win" => ["Win armchair", "Sillón Win", "Fauteuil Win", "Win-Sessel"],
         "Cadeira Ares" => ["Ares chair", "Silla Ares", "Chaise Ares", "Ares-Stuhl"],
-        "Mesa de centro" => ["Coffee table", "Mesa de centro", "Table basse", "Couchtisch"],
-        "Mesa lateral" => ["Side table", "Mesa auxiliar", "Table d'appoint", "Beistelltisch"],
+        "Mesa de centro" => [
+            "Coffee table",
+            "Mesa de centro",
+            "Table basse",
+            "Couchtisch",
+        ],
+        "Mesa lateral" => [
+            "Side table",
+            "Mesa auxiliar",
+            "Table d'appoint",
+            "Beistelltisch",
+        ],
         "Rack de TV" => ["TV unit", "Mueble de TV", "Meuble TV", "TV-Möbel"],
-        "Televisão 55\"" => ["55\" television", "Televisor de 55\"", "Téléviseur 55\"", "55\"-Fernseher"],
+        "Televisão 55\"" => [
+            "55\" television",
+            "Televisor de 55\"",
+            "Téléviseur 55\"",
+            "55\"-Fernseher",
+        ],
         "Estante" => ["Shelving unit", "Estantería", "Étagère", "Regal"],
         "Tapete" => ["Rug", "Alfombra", "Tapis", "Teppich"],
         "Radiador de painel 60×10×50" => [
@@ -1608,14 +2080,24 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Elektrokonvektor 100×10×45",
         ],
         "Luminária de piso" => ["Floor lamp", "Lámpara de pie", "Lampadaire", "Stehleuchte"],
-        "Abajur de mesa" => ["Table lamp", "Lámpara de mesa", "Lampe de table", "Tischleuchte"],
+        "Abajur de mesa" => [
+            "Table lamp",
+            "Lámpara de mesa",
+            "Lampe de table",
+            "Tischleuchte",
+        ],
         "Spot embutido LED 7 W" => [
             "Recessed LED spot 7 W",
             "Foco LED empotrado 7 W",
             "Spot LED encastré 7 W",
             "LED-Einbauspot 7 W",
         ],
-        "Pendente" => ["Pendant light", "Lámpara colgante", "Suspension", "Pendelleuchte"],
+        "Pendente" => [
+            "Pendant light",
+            "Lámpara colgante",
+            "Suspension",
+            "Pendelleuchte",
+        ],
         "Painel LED 60×60 36 W" => [
             "LED panel 60×60 36 W",
             "Panel LED 60×60 36 W",
@@ -1656,7 +2138,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "Cadeira" => ["Chair", "Silla", "Chaise", "Stuhl"],
         "Aparador" => ["Sideboard", "Aparador", "Buffet", "Sideboard"],
         "Geladeira" => ["Fridge", "Frigorífico", "Réfrigérateur", "Kühlschrank"],
-        "Fogão 4 bocas" => ["4-burner range", "Cocina de 4 fuegos", "Cuisinière 4 feux", "Herd mit 4 Flammen"],
+        "Fogão 4 bocas" => [
+            "4-burner range",
+            "Cocina de 4 fuegos",
+            "Cuisinière 4 feux",
+            "Herd mit 4 Flammen",
+        ],
         "Bancada com pia" => [
             "Countertop with sink",
             "Encimera con fregadero",
@@ -1671,7 +2158,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Armário aéreo" => ["Wall cabinet", "Mueble alto", "Meuble haut", "Oberschrank"],
         "Coifa" => ["Range hood", "Campana extractora", "Hotte", "Dunstabzug"],
-        "Lava-louças" => ["Dishwasher", "Lavavajillas", "Lave-vaisselle", "Geschirrspüler"],
+        "Lava-louças" => [
+            "Dishwasher",
+            "Lavavajillas",
+            "Lave-vaisselle",
+            "Geschirrspüler",
+        ],
         "Micro-ondas" => ["Microwave", "Microondas", "Micro-ondes", "Mikrowelle"],
         "Cooktop 4 bocas (embutir)" => [
             "4-burner cooktop (built-in)",
@@ -1685,14 +2177,34 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Évier inox (encastrable)",
             "Edelstahlspüle (eingebaut)",
         ],
-        "Forno de embutir" => ["Built-in oven", "Horno empotrable", "Four encastrable", "Einbaubackofen"],
-        "Ilha de cozinha" => ["Kitchen island", "Isla de cocina", "Îlot de cuisine", "Kücheninsel"],
+        "Forno de embutir" => [
+            "Built-in oven",
+            "Horno empotrable",
+            "Four encastrable",
+            "Einbaubackofen",
+        ],
+        "Ilha de cozinha" => [
+            "Kitchen island",
+            "Isla de cocina",
+            "Îlot de cuisine",
+            "Kücheninsel",
+        ],
         "Banqueta alta" => ["Bar stool", "Taburete alto", "Tabouret de bar", "Barhocker"],
-        "Cama de casal" => ["Double bed", "Cama de matrimonio", "Lit double", "Doppelbett"],
+        "Cama de casal" => [
+            "Double bed",
+            "Cama de matrimonio",
+            "Lit double",
+            "Doppelbett",
+        ],
         "Cama queen" => ["Queen bed", "Cama queen", "Lit queen", "Queen-Bett"],
         "Cama king" => ["King bed", "Cama king", "Lit king", "King-Bett"],
         "Cama de solteiro" => ["Single bed", "Cama individual", "Lit simple", "Einzelbett"],
-        "Criado-mudo" => ["Bedside table", "Mesita de noche", "Table de chevet", "Nachttisch"],
+        "Criado-mudo" => [
+            "Bedside table",
+            "Mesita de noche",
+            "Table de chevet",
+            "Nachttisch",
+        ],
         "Guarda-roupa" => ["Wardrobe", "Armario ropero", "Armoire", "Kleiderschrank"],
         "Cômoda" => ["Chest of drawers", "Cómoda", "Commode", "Kommode"],
         "Berço" => ["Cot", "Cuna", "Lit bébé", "Babybett"],
@@ -1703,7 +2215,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Meuble avec vasque",
             "Waschtisch mit Becken",
         ],
-        "Box de chuveiro" => ["Shower tray", "Plato de ducha", "Receveur de douche", "Duschwanne"],
+        "Box de chuveiro" => [
+            "Shower tray",
+            "Plato de ducha",
+            "Receveur de douche",
+            "Duschwanne",
+        ],
         "Box de vidro" => [
             "Glass shower screen",
             "Mampara de vidrio",
@@ -1711,26 +2228,83 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Glas-Duschabtrennung",
         ],
         "Banheira" => ["Bathtub", "Bañera", "Baignoire", "Badewanne"],
+        "Aquecedor de placa" => [
+            "Panel heater",
+            "Radiador de panel",
+            "Radiateur panneau",
+            "Plattenheizung",
+        ],
         "Máquina de lavar" => ["Washing machine", "Lavadora", "Lave-linge", "Waschmaschine"],
         "Secadora" => ["Tumble dryer", "Secadora", "Sèche-linge", "Wäschetrockner"],
         "Tanque" => ["Laundry sink", "Lavadero", "Bac à laver", "Ausgussbecken"],
         "Escrivaninha" => ["Desk", "Escritorio", "Bureau", "Schreibtisch"],
-        "Cadeira de escritório" => ["Office chair", "Silla de oficina", "Chaise de bureau", "Bürostuhl"],
+        "Cadeira de escritório" => [
+            "Office chair",
+            "Silla de oficina",
+            "Chaise de bureau",
+            "Bürostuhl",
+        ],
         "Porta" => ["Door", "Puerta", "Porte", "Tür"],
         "Porta dupla" => ["Double door", "Puerta doble", "Porte double", "Doppeltür"],
-        "Porta de correr" => ["Sliding door", "Puerta corredera", "Porte coulissante", "Schiebetür"],
-        "Portão de garagem" => ["Garage door", "Puerta de garaje", "Porte de garage", "Garagentor"],
+        "Porta de correr" => [
+            "Sliding door",
+            "Puerta corredera",
+            "Porte coulissante",
+            "Schiebetür",
+        ],
+        "Porta de correr loft" => [
+            "Loft sliding door",
+            "Puerta corredera loft",
+            "Porte coulissante loft",
+            "Schiebetür Loft",
+        ],
+        "Portão de garagem" => [
+            "Garage door",
+            "Puerta de garaje",
+            "Porte de garage",
+            "Garagentor",
+        ],
         "Vão livre" => ["Opening", "Vano libre", "Ouverture libre", "Durchgang"],
         "Janela" => ["Window", "Ventana", "Fenêtre", "Fenster"],
-        "Janela basculante" => ["Awning window", "Ventana abatible", "Fenêtre à soufflet", "Klappfenster"],
-        "Porta-janela" => ["French door", "Puerta ventana", "Porte-fenêtre", "Fenstertür"],
-        "Escada reta" => ["Straight stair", "Escalera recta", "Escalier droit", "Gerade Treppe"],
+        "Janela basculante" => [
+            "Awning window",
+            "Ventana abatible",
+            "Fenêtre à soufflet",
+            "Klappfenster",
+        ],
+        "Porta-janela" => [
+            "French door",
+            "Puerta ventana",
+            "Porte-fenêtre",
+            "Fenstertür",
+        ],
+        "Escada reta" => [
+            "Straight stair",
+            "Escalera recta",
+            "Escalier droit",
+            "Gerade Treppe",
+        ],
         "Pilar" => ["Column", "Pilar", "Poteau", "Stütze"],
-        "Coluna redonda" => ["Round column", "Columna redonda", "Colonne ronde", "Runde Stütze"],
+        "Coluna redonda" => [
+            "Round column",
+            "Columna redonda",
+            "Colonne ronde",
+            "Runde Stütze",
+        ],
         "Sapata" => ["Footing", "Zapata", "Semelle", "Fundament"],
-        "Viga / caibro" => ["Beam / rafter", "Viga / cabio", "Poutre / chevron", "Balken / Sparren"],
+        "Viga / caibro" => [
+            "Beam / rafter",
+            "Viga / cabio",
+            "Poutre / chevron",
+            "Balken / Sparren",
+        ],
         "Painel" => ["Panel", "Panel", "Panneau", "Platte"],
-        "Telha ondulada" => ["Corrugated sheet", "Chapa ondulada", "Tôle ondulée", "Wellblech"],
+        "Telha ondulada" => [
+            "Corrugated sheet",
+            "Chapa ondulada",
+            "Tôle ondulée",
+            "Wellblech",
+        ],
         "Gradil de ferro (guarda-corpo de barras verticais)" => [
             "Iron railing (vertical bar guard)",
             "Barandilla de hierro (barrotes verticales)",
@@ -1750,11 +2324,26 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Balkonverglasung (verschiebbar)",
         ],
         "Caixa" => ["Box", "Caja", "Caisse", "Kiste"],
-        "Planta em vaso" => ["Potted plant", "Planta en maceta", "Plante en pot", "Topfpflanze"],
+        "Planta em vaso" => [
+            "Potted plant",
+            "Planta en maceta",
+            "Plante en pot",
+            "Topfpflanze",
+        ],
         "Floreira" => ["Planter", "Jardinera", "Jardinière", "Pflanzkübel"],
-        "Muro / cerca" => ["Wall / fence", "Muro / valla", "Mur / clôture", "Mauer / Zaun"],
+        "Muro / cerca" => [
+            "Wall / fence",
+            "Muro / valla",
+            "Mur / clôture",
+            "Mauer / Zaun",
+        ],
         "Piscina" => ["Swimming pool", "Piscina", "Piscine", "Schwimmbecken"],
-        "Piscina oval" => ["Oval pool", "Piscina ovalada", "Piscine ovale", "Ovales Becken"],
+        "Piscina oval" => [
+            "Oval pool",
+            "Piscina ovalada",
+            "Piscine ovale",
+            "Ovales Becken",
+        ],
         "Espreguiçadeira" => ["Sun lounger", "Tumbona", "Transat", "Liege"],
         "Churrasqueira" => ["Barbecue", "Barbacoa", "Barbecue", "Grill"],
         "Banco" => ["Bench", "Banco", "Banc", "Bank"],
@@ -1778,8 +2367,18 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Prise haute (2,20 m)",
             "Steckdose oben (2,20 m)",
         ],
-        "Interruptor simples" => ["Single switch", "Interruptor simple", "Interrupteur simple", "Einfacher Schalter"],
-        "Interruptor duplo" => ["Double switch", "Interruptor doble", "Interrupteur double", "Doppelschalter"],
+        "Interruptor simples" => [
+            "Single switch",
+            "Interruptor simple",
+            "Interrupteur simple",
+            "Einfacher Schalter",
+        ],
+        "Interruptor duplo" => [
+            "Double switch",
+            "Interruptor doble",
+            "Interrupteur double",
+            "Doppelschalter",
+        ],
         "Interruptor paralelo (three-way)" => [
             "Two-way switch (three-way)",
             "Conmutador (three-way)",
@@ -1798,7 +2397,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Applique (point lumineux mural)",
             "Wandleuchte (Lichtpunkt an der Wand)",
         ],
-        "Quadro de distribuição" => ["Consumer unit", "Cuadro eléctrico", "Tableau électrique", "Unterverteilung"],
+        "Quadro de distribuição" => [
+            "Consumer unit",
+            "Cuadro eléctrico",
+            "Tableau électrique",
+            "Unterverteilung",
+        ],
         "Ponto de ar-condicionado" => [
             "Air conditioning point",
             "Punto de aire acondicionado",
@@ -1909,7 +2513,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Point d'eau chaude",
             "Warmwasserpunkt",
         ],
-        "Ponto de esgoto" => ["Drain point", "Punto de desagüe", "Point d'évacuation", "Ablaufpunkt"],
+        "Ponto de esgoto" => [
+            "Drain point",
+            "Punto de desagüe",
+            "Point d'évacuation",
+            "Ablaufpunkt",
+        ],
         "Caixa sifonada 150×150×50 (ralo)" => [
             "Trapped gully 150×150×50 (drain)",
             "Sumidero sifónico 150×150×50",
@@ -1958,22 +2567,42 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Bonde d'eaux pluviales (balcon découvert, terrasse)",
             "Regenwasserablauf (offener Balkon, Terrasse)",
         ],
-        "Registro" => ["Stopcock", "Llave de paso", "Robinet d'arrêt", "Absperrhahn"],
-        "Caixa de gordura" => ["Grease trap", "Trampa de grasas", "Bac à graisse", "Fettabscheider"],
+        "Registro" => [
+            "Stopcock",
+            "Llave de paso",
+            "Robinet d'arrêt",
+            "Absperrhahn",
+        ],
+        "Caixa de gordura" => [
+            "Grease trap",
+            "Trampa de grasas",
+            "Bac à graisse",
+            "Fettabscheider",
+        ],
         "Grelha de ventilação permanente (gás)" => [
             "Permanent ventilation grille (gas)",
             "Rejilla de ventilación permanente (gas)",
             "Grille de ventilation permanente (gaz)",
             "Dauerlüftungsgitter (Gas)",
         ],
-        "Tubo de ventilação" => ["Vent pipe", "Tubo de ventilación", "Colonne de ventilation", "Lüftungsrohr"],
+        "Tubo de ventilação" => [
+            "Vent pipe",
+            "Tubo de ventilación",
+            "Colonne de ventilation",
+            "Lüftungsrohr",
+        ],
         "Caixa de inspeção" => [
             "Inspection chamber",
             "Arqueta de inspección",
             "Regard de visite",
             "Revisionsschacht",
         ],
-        "Hidrômetro" => ["Water meter", "Contador de agua", "Compteur d'eau", "Wasserzähler"],
+        "Hidrômetro" => [
+            "Water meter",
+            "Contador de agua",
+            "Compteur d'eau",
+            "Wasserzähler",
+        ],
         "Ponto de gás" => ["Gas point", "Punto de gas", "Point de gaz", "Gaspunkt"],
         // What walls are built of and what surfaces are finished with, as
         // the pickers list them.
@@ -2055,7 +2684,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Ossature bois 10 cm",
             "Holzständer 10 cm",
         ],
-        "Divisória de vidro" => ["Glass partition", "Mampara de vidrio", "Cloison vitrée", "Glastrennwand"],
+        "Divisória de vidro" => [
+            "Glass partition",
+            "Mampara de vidrio",
+            "Cloison vitrée",
+            "Glastrennwand",
+        ],
         "Montante 48 mm + 1 chapa de 12,5 mm em cada face" => [
             "48 mm stud + one 12.5 mm board each side",
             "Montante de 48 mm + 1 placa de 12,5 mm por cara",
@@ -2140,7 +2774,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Verre trempé de 10 mm",
             "10 mm Einscheibensicherheitsglas",
         ],
-        "Madeira (réguas)" => ["Wood (planks)", "Madera (tablas)", "Bois (lames)", "Holz (Dielen)"],
+        "Madeira (réguas)" => [
+            "Wood (planks)",
+            "Madera (tablas)",
+            "Bois (lames)",
+            "Holz (Dielen)",
+        ],
         "Taco espinha de peixe" => [
             "Herringbone parquet",
             "Parqué en espiga",
@@ -2153,22 +2792,52 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Grès cérame / carrelage",
             "Feinsteinzeug / Keramikfliese",
         ],
-        "Azulejo metrô" => ["Subway tile", "Azulejo metro", "Carrelage métro", "Metrofliese"],
-        "Tijolo aparente" => ["Exposed brick", "Ladrillo visto", "Brique apparente", "Sichtziegel"],
+        "Azulejo metrô" => [
+            "Subway tile",
+            "Azulejo metro",
+            "Carrelage métro",
+            "Metrofliese",
+        ],
+        "Tijolo aparente" => [
+            "Exposed brick",
+            "Ladrillo visto",
+            "Brique apparente",
+            "Sichtziegel",
+        ],
         "Pedra" => ["Stone", "Piedra", "Pierre", "Stein"],
-        "Cimento queimado" => ["Polished cement", "Cemento pulido", "Béton ciré", "Geschliffener Zement"],
+        "Cimento queimado" => [
+            "Polished cement",
+            "Cemento pulido",
+            "Béton ciré",
+            "Geschliffener Zement",
+        ],
         "Mármore" => ["Marble", "Mármol", "Marbre", "Marmor"],
         "Carpete" => ["Carpet", "Moqueta", "Moquette", "Teppichboden"],
         "Grama" => ["Grass", "Césped", "Gazon", "Gras"],
-        "Água (piscina)" => ["Water (pool)", "Agua (piscina)", "Eau (piscine)", "Wasser (Becken)"],
-        "Deck de madeira" => ["Wood deck", "Tarima de madera", "Terrasse en bois", "Holzdeck"],
+        "Água (piscina)" => [
+            "Water (pool)",
+            "Agua (piscina)",
+            "Eau (piscine)",
+            "Wasser (Becken)",
+        ],
+        "Deck de madeira" => [
+            "Wood deck",
+            "Tarima de madera",
+            "Terrasse en bois",
+            "Holzdeck",
+        ],
         "Projeto recuperado desta sessão." => [
             "Project recovered from this session.",
             "Proyecto recuperado de esta sesión.",
             "Projet récupéré de cette session.",
             "Projekt aus dieser Sitzung wiederhergestellt.",
         ],
-        "No terminal:" => ["In a terminal:", "En el terminal:", "Dans un terminal :", "Im Terminal:"],
+        "No terminal:" => [
+            "In a terminal:",
+            "En el terminal:",
+            "Dans un terminal :",
+            "Im Terminal:",
+        ],
         "Os instaladores já registram sozinhos se o Claude Code estiver instalado." => [
             "The installers register it for you when Claude Code is installed.",
             "Los instaladores lo registran solos si Claude Code está instalado.",
@@ -2217,7 +2886,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Redémarrez Cursor après avoir enregistré.",
             "Cursor nach dem Speichern neu starten.",
         ],
-        "Outro app" => ["Another app", "Otra app", "Une autre app", "Eine andere App"],
+        "Outro app" => [
+            "Another app",
+            "Otra app",
+            "Une autre app",
+            "Eine andere App",
+        ],
         "Nas configurações de MCP do app (Cline, Roo Code, Cherry Studio, LM Studio…)" => [
             "In the app's MCP settings (Cline, Roo Code, Cherry Studio, LM Studio…)",
             "En los ajustes de MCP de la app (Cline, Roo Code, Cherry Studio, LM Studio…)",
@@ -2234,7 +2908,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         "há {} s" => ["{} s ago", "hace {} s", "il y a {} s", "vor {} s"],
         "há {} min" => ["{} min ago", "hace {} min", "il y a {} min", "vor {} min"],
         "há {} h" => ["{} h ago", "hace {} h", "il y a {} h", "vor {} h"],
-        "{} · {} chamadas" => ["{} · {} calls", "{} · {} llamadas", "{} · {} appels", "{} · {} Aufrufe"],
+        "{} · {} chamadas" => [
+            "{} · {} calls",
+            "{} · {} llamadas",
+            "{} · {} appels",
+            "{} · {} Aufrufe",
+        ],
         "MCP · esperando sua IA" => [
             "MCP · waiting for your AI",
             "MCP · esperando su IA",
@@ -2254,28 +2933,50 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "KI verbinden — klicken, um zu sehen wie",
         ],
         "IA" => ["AI", "IA", "IA", "KI"],
-        "{} conectado · {}" => ["{} connected · {}", "{} conectado · {}", "{} connecté · {}", "{} verbunden · {}"],
+        "{} conectado · {}" => [
+            "{} connected · {}",
+            "{} conectado · {}",
+            "{} connecté · {}",
+            "{} verbunden · {}",
+        ],
         "Nenhuma IA conectada ainda" => [
             "No AI connected yet",
             "Ninguna IA conectada todavía",
             "Aucune IA connectée pour l'instant",
             "Noch keine KI verbunden",
         ],
-        "Conectar sua IA…" => ["Connect your AI…", "Conecte su IA…", "Connecter votre IA…", "KI verbinden…"],
+        "Conectar sua IA…" => [
+            "Connect your AI…",
+            "Conecte su IA…",
+            "Connecter votre IA…",
+            "KI verbinden…",
+        ],
         "Copiar o endereço do MCP" => [
             "Copy the MCP address",
             "Copiar la dirección del MCP",
             "Copier l'adresse MCP",
             "MCP-Adresse kopieren",
         ],
-        "Endereço copiado" => ["Address copied", "Dirección copiada", "Adresse copiée", "Adresse kopiert"],
-        "Conectar sua IA" => ["Connect your AI", "Conecte su IA", "Connecter votre IA", "KI verbinden"],
-        "O editor abre uma porta MCP: a sua IA desenha aqui dentro, em centímetros, e você vê acontecer." => [
-            "The editor opens an MCP port: your AI draws in here, in centimetres, and you watch it happen.",
-            "El editor abre un puerto MCP: su IA dibuja aquí dentro, en centímetros, y usted lo ve ocurrir.",
-            "L'éditeur ouvre un port MCP : votre IA dessine ici, en centimètres, et vous la regardez faire.",
-            "Der Editor öffnet einen MCP-Port: Ihre KI zeichnet hier in Zentimetern, und Sie sehen es.",
+        "Endereço copiado" => [
+            "Address copied",
+            "Dirección copiada",
+            "Adresse copiée",
+            "Adresse kopiert",
         ],
+        "Conectar sua IA" => [
+            "Connect your AI",
+            "Conecte su IA",
+            "Connecter votre IA",
+            "KI verbinden",
+        ],
+        "O editor abre uma porta MCP: a sua IA desenha aqui dentro, em centímetros, e você vê acontecer." => {
+            [
+                "The editor opens an MCP port: your AI draws in here, in centimetres, and you watch it happen.",
+                "El editor abre un puerto MCP: su IA dibuja aquí dentro, en centímetros, y usted lo ve ocurrir.",
+                "L'éditeur ouvre un port MCP : votre IA dessine ici, en centimètres, et vous la regardez faire.",
+                "Der Editor öffnet einen MCP-Port: Ihre KI zeichnet hier in Zentimetern, und Sie sehen es.",
+            ]
+        }
         "Agora" => ["Right now", "Ahora mismo", "En ce moment", "Gerade"],
         "Servidor MCP ligado" => [
             "MCP server on",
@@ -2326,7 +3027,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Wie viele Wände hat dieses Projekt? Dann ein 120-cm-Fenster ins Wohnzimmer setzen.",
         ],
         "Copiado" => ["Copied", "Copiado", "Copié", "Kopiert"],
-        "Últimas chamadas" => ["Latest calls", "Últimas llamadas", "Derniers appels", "Letzte Aufrufe"],
+        "Últimas chamadas" => [
+            "Latest calls",
+            "Últimas llamadas",
+            "Derniers appels",
+            "Letzte Aufrufe",
+        ],
         "Nada ainda. Assim que sua IA usar uma ferramenta, ela aparece aqui." => [
             "Nothing yet. The moment your AI uses a tool, it shows up here.",
             "Nada todavía. En cuanto su IA use una herramienta, aparece aquí.",
@@ -2351,8 +3057,18 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "{} s'est connecté — votre IA peut dessiner ici",
             "{} verbunden — Ihre KI kann hier jetzt zeichnen",
         ],
-        "Registrar agora" => ["Register now", "Registrar ahora", "Enregistrer maintenant", "Jetzt eintragen"],
-        "Registrando…" => ["Registering…", "Registrando…", "Enregistrement…", "Wird eingetragen…"],
+        "Registrar agora" => [
+            "Register now",
+            "Registrar ahora",
+            "Enregistrer maintenant",
+            "Jetzt eintragen",
+        ],
+        "Registrando…" => [
+            "Registering…",
+            "Registrando…",
+            "Enregistrement…",
+            "Wird eingetragen…",
+        ],
         "Roda esse mesmo comando aqui, sem abrir o terminal." => [
             "Runs that same command from here, no terminal needed.",
             "Ejecuta ese mismo comando desde aquí, sin abrir el terminal.",
@@ -2371,19 +3087,26 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Impossible d'enregistrer : {}",
             "Eintragen fehlgeschlagen: {}",
         ],
-        "Ligue e esta aba ganha um endereço que a sua IA alcança. O projeto não sai daqui: o servidor no meio só passa recados." => [
-            "Switch it on and this tab gets an address your AI can reach. The project stays here: the server in between only passes messages.",
-            "Actívelo y esta pestaña obtiene una dirección a la que su IA llega. El proyecto no sale de aquí: el servidor del medio solo pasa mensajes.",
-            "Activez-le et cet onglet reçoit une adresse que votre IA peut joindre. Le projet reste ici : le serveur au milieu ne fait que passer les messages.",
-            "Einschalten, und dieser Tab bekommt eine Adresse, die Ihre KI erreicht. Das Projekt bleibt hier: der Server dazwischen reicht nur Nachrichten weiter.",
-        ],
+        "Ligue e esta aba ganha um endereço que a sua IA alcança. O projeto não sai daqui: o servidor no meio só passa recados." => {
+            [
+                "Switch it on and this tab gets an address your AI can reach. The project stays here: the server in between only passes messages.",
+                "Actívelo y esta pestaña obtiene una dirección a la que su IA llega. El proyecto no sale de aquí: el servidor del medio solo pasa mensajes.",
+                "Activez-le et cet onglet reçoit une adresse que votre IA peut joindre. Le projet reste ici : le serveur au milieu ne fait que passer les messages.",
+                "Einschalten, und dieser Tab bekommt eine Adresse, die Ihre KI erreicht. Das Projekt bleibt hier: der Server dazwischen reicht nur Nachrichten weiter.",
+            ]
+        }
         "Ligar o MCP nesta aba" => [
             "Switch the MCP on in this tab",
             "Activar el MCP en esta pestaña",
             "Activer le MCP dans cet onglet",
             "MCP in diesem Tab einschalten",
         ],
-        "Ligando…" => ["Switching on…", "Activando…", "Activation…", "Wird eingeschaltet…"],
+        "Ligando…" => [
+            "Switching on…",
+            "Activando…",
+            "Activation…",
+            "Wird eingeschaltet…",
+        ],
         "Esta aba está no ar para a sua IA" => [
             "This tab is reachable by your AI",
             "Esta pestaña está al alcance de su IA",
@@ -2402,7 +3125,12 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Impossible de l'activer : {}",
             "Einschalten fehlgeschlagen: {}",
         ],
-        "Tentar de novo" => ["Try again", "Intentar de nuevo", "Réessayer", "Erneut versuchen"],
+        "Tentar de novo" => [
+            "Try again",
+            "Intentar de nuevo",
+            "Réessayer",
+            "Erneut versuchen",
+        ],
         "{} só no aplicativo do computador: aqui ele renderiza na CPU e travaria a aba" => [
             "{} only in the desktop app: here it renders on the CPU and would freeze the tab",
             "{} solo en la aplicación de escritorio: aquí renderiza en la CPU y congelaría la pestaña",
@@ -2428,12 +3156,14 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Connecté en tant que {}",
             "Angemeldet als {}",
         ],
-        "Com este endereço, o Claude, o ChatGPT e outras IAs chegam nesta aba entrando com a sua conta." => [
-            "With this address, Claude, ChatGPT and other AIs reach this tab by signing in with your account.",
-            "Con esta dirección, Claude, ChatGPT y otras IA llegan a esta pestaña iniciando sesión con su cuenta.",
-            "Avec cette adresse, Claude, ChatGPT et d'autres IA atteignent cet onglet en se connectant avec votre compte.",
-            "Mit dieser Adresse erreichen Claude, ChatGPT und andere KIs diesen Tab, indem sie sich mit Ihrem Konto anmelden.",
-        ],
+        "Com este endereço, o Claude, o ChatGPT e outras IAs chegam nesta aba entrando com a sua conta." => {
+            [
+                "With this address, Claude, ChatGPT and other AIs reach this tab by signing in with your account.",
+                "Con esta dirección, Claude, ChatGPT y otras IA llegan a esta pestaña iniciando sesión con su cuenta.",
+                "Avec cette adresse, Claude, ChatGPT et d'autres IA atteignent cet onglet en se connectant avec votre compte.",
+                "Mit dieser Adresse erreichen Claude, ChatGPT und andere KIs diesen Tab, indem sie sich mit Ihrem Konto anmelden.",
+            ]
+        }
         "Entrar para usar no Claude e no ChatGPT" => [
             "Sign in to use it in Claude and ChatGPT",
             "Iniciar sesión para usarlo en Claude y ChatGPT",
@@ -2465,20 +3195,32 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Catalogue · Plan · 3D (écrans étroits)",
             "Katalog · Grundriss · 3D (schmale Bildschirme)",
         ],
-        "o servidor que leva a sua IA até esta aba não respondeu — no aplicativo do computador o MCP não precisa dele" => [
-            "the server that carries your AI to this tab did not answer — in the desktop app the MCP needs no server",
-            "el servidor que lleva su IA hasta esta pestaña no respondió — en la aplicación de escritorio el MCP no lo necesita",
-            "le serveur qui relie votre IA à cet onglet n'a pas répondu — dans l'application de bureau, le MCP n'en a pas besoin",
-            "der Server, der Ihre KI zu diesem Tab bringt, hat nicht geantwortet — in der Desktop-App braucht MCP keinen Server",
-        ],
+        "o servidor que leva a sua IA até esta aba não respondeu — no aplicativo do computador o MCP não precisa dele" => {
+            [
+                "the server that carries your AI to this tab did not answer — in the desktop app the MCP needs no server",
+                "el servidor que lleva su IA hasta esta pestaña no respondió — en la aplicación de escritorio el MCP no lo necesita",
+                "le serveur qui relie votre IA à cet onglet n'a pas répondu — dans l'application de bureau, le MCP n'en a pas besoin",
+                "der Server, der Ihre KI zu diesem Tab bringt, hat nicht geantwortet — in der Desktop-App braucht MCP keinen Server",
+            ]
+        }
         "Disciplina, camadas e andares" => [
             "Discipline, layers and storeys",
             "Disciplina, capas y plantas",
             "Discipline, calques et étages",
             "Gewerk, Ebenen und Geschosse",
         ],
-        "IA · esperando" => ["AI · waiting", "IA · esperando", "IA · en attente", "KI · wartet"],
-        "Conectar IA" => ["Connect AI", "Conectar IA", "Connecter l'IA", "KI verbinden"],
+        "IA · esperando" => [
+            "AI · waiting",
+            "IA · esperando",
+            "IA · en attente",
+            "KI · wartet",
+        ],
+        "Conectar IA" => [
+            "Connect AI",
+            "Conectar IA",
+            "Connecter l'IA",
+            "KI verbinden",
+        ],
         "{} conectado · {} chamadas" => [
             "{} connected · {} calls",
             "{} conectado · {} llamadas",

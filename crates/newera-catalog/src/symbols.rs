@@ -449,6 +449,20 @@ pub fn plan_symbol(piece: &Furniture) -> Vec<SymbolShape> {
     }
 
     if let Some(opening) = &piece.opening {
+        if model == Model::LoftSlidingDoor {
+            let y = hd * 0.55;
+            s.boxed(rect(-hw + 1.5, y - 1.2, hw - 1.5, y + 1.2), true);
+            s.line(vec![(-hw, y), (hw, y)], false, true);
+            let hx = if opening.hinge_right {
+                -hw + 10.0
+            } else {
+                hw - 10.0
+            };
+            s.line(vec![(hx, y - 1.2), (hx, (y + 2.5).min(hd))], false, true);
+            s.line(vec![(-hw, -hd), (-hw, hd)], false, true);
+            s.line(vec![(hw, -hd), (hw, hd)], false, true);
+            return s.shapes;
+        }
         match opening.kind {
             OpeningKind::Door if opening.sliding => {
                 let leaf = w / f64::from(opening.leaves.max(1));
@@ -737,6 +751,13 @@ pub fn plan_symbol(piece: &Furniture) -> Vec<SymbolShape> {
                 true,
                 false,
             );
+        }
+        Model::Radiator => {
+            let n = (w / 7.5).round().max(4.0);
+            for i in 1..crate::count(n) {
+                let x = -hw + w * f64::from(i) / n;
+                s.line(vec![(x, -hd), (x, hd)], false, false);
+            }
         }
         Model::Stairs => {
             let n = crate::stair_risers(piece.height);

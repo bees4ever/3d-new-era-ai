@@ -162,12 +162,16 @@ pub(crate) fn build(model: Model, piece: &Furniture, color: Rgb) -> Mesh {
         Model::Basin => basin(&mut ctx),
         Model::Shower => shower(&mut ctx),
         Model::Bathtub => bathtub(&mut ctx),
+        Model::Radiator => radiator(&mut ctx),
         Model::Door => door(
             &mut ctx,
             opening.map_or(1, |o| o.leaves),
             opening.is_some_and(|o| o.sliding),
             opening.is_some_and(|o| o.hinge_right),
         ),
+        Model::LoftSlidingDoor => {
+            loft_sliding_door(&mut ctx, opening.is_some_and(|o| o.hinge_right));
+        }
         Model::Window { panes } => window(
             &mut ctx,
             panes,
@@ -1269,6 +1273,53 @@ fn bathtub(ctx: &mut Ctx) {
         [-d / 2.0 + rim, d / 2.0 - rim],
         rgb([180, 210, 225]),
     );
+    let tap = rgb(METAL);
+    ctx.cube(
+        [w / 2.0 - 14.0, w / 2.0 - 8.0],
+        [h - 8.0, h],
+        [-1.5, 1.5],
+        tap,
+    );
+    ctx.cube(
+        [w / 2.0 - 22.0, w / 2.0 - 8.0],
+        [h - 3.5, h - 1.5],
+        [-1.0, 1.0],
+        tap,
+    );
+}
+
+fn radiator(ctx: &mut Ctx) {
+    let (w, d, h, c) = (ctx.w, ctx.d, ctx.h, ctx.c);
+    let rail = 2.0_f64.min(h / 8.0).min(w / 20.0).max(0.8);
+    ctx.cube([-w / 2.0, w / 2.0], [0.0, rail], [-d / 2.0, d / 2.0], c);
+    ctx.cube([-w / 2.0, w / 2.0], [h - rail, h], [-d / 2.0, d / 2.0], c);
+    ctx.cube(
+        [-w / 2.0, -w / 2.0 + rail],
+        [0.0, h],
+        [-d / 2.0, d / 2.0],
+        c,
+    );
+    ctx.cube([w / 2.0 - rail, w / 2.0], [0.0, h], [-d / 2.0, d / 2.0], c);
+    ctx.cube(
+        [-w / 2.0 + rail, w / 2.0 - rail],
+        [rail, h - rail],
+        [-d / 2.0, -d / 2.0 + d * 0.4],
+        shade(c, -0.06),
+    );
+    let n = (w / 7.5).round().max(4.0);
+    let inner = w - 2.0 * rail;
+    let step = inner / n;
+    let fin = (step * 0.55).max(0.6);
+    let fin_c = shade(c, -0.1);
+    for i in 0..crate::count(n) {
+        let x = -w / 2.0 + rail + (f64::from(i) + 0.5) * step;
+        ctx.cube(
+            [x - fin / 2.0, x + fin / 2.0],
+            [rail, h - rail],
+            [-d / 2.0 + d * 0.25, d / 2.0],
+            fin_c,
+        );
+    }
 }
 
 /// A door in its frame; a single leaf has its handle away from the hinges
@@ -1341,6 +1392,88 @@ fn door(ctx: &mut Ctx, leaves: u8, sliding: bool, hinge_right: bool) {
                 [-4.0, -2.0],
                 rgb(METAL),
             );
+        }
+    }
+}
+
+/// Frameless loft slider: six printed fields on the glass, a vertical pull
+/// bar standing off the leaf into the room (+z).
+fn loft_sliding_door(ctx: &mut Ctx, hinge_right: bool) {
+    let (w, d, h, black) = (ctx.w, ctx.d, ctx.h, ctx.c);
+    let glass = rgb(GLASS);
+    let print = rgb([18, 18, 20]);
+    let metal = rgb([28, 28, 30]);
+    let jamb = 1.6_f64.min(w / 12.0);
+    let track = 6.0_f64.min(h * 0.08).max(3.0);
+    ctx.cube(
+        [-w / 2.0, -w / 2.0 + jamb],
+        [0.0, h],
+        [-d / 2.0, d / 2.0],
+        black,
+    );
+    ctx.cube(
+        [w / 2.0 - jamb, w / 2.0],
+        [0.0, h],
+        [-d / 2.0, d / 2.0],
+        black,
+    );
+    ctx.cube(
+        [-w / 2.0, w / 2.0],
+        [h - track, h],
+        [-d / 2.0, d / 2.0],
+        black,
+    );
+    let glass_t = 0.8_f64.min(d * 0.2);
+    let handle_r = 0.75_f64.min(d * 0.12);
+    let standoff = 1.4_f64.min(d * 0.15);
+    let z_front = d / 2.0;
+    let z_handle = z_front - handle_r;
+    let z_glass1 = (z_handle - standoff).min(z_front - handle_r * 2.0);
+    let z_glass0 = (z_glass1 - glass_t).max(-d / 2.0 + 0.2);
+    let z_glass1 = z_glass1.max(z_glass0 + 0.3);
+    let x0 = -w / 2.0 + jamb;
+    let x1 = w / 2.0 - jamb;
+    let y0 = 0.4_f64.min(h * 0.01);
+    let y1 = h - track;
+    ctx.cube([x0, x1], [y0, y1], [z_glass0, z_glass1], glass);
+    let bw = 2.4_f64.min((x1 - x0) / 10.0).max(0.8);
+    let z_bar1 = (z_glass1 + 0.35)
+        .min(z_handle - handle_r)
+        .max(z_glass1 + 0.12);
+    // 2×3 loft fields: printed border, one mullion, two transoms.
+    ctx.cube([x0, x0 + bw], [y0, y1], [z_glass1, z_bar1], print);
+    ctx.cube([x1 - bw, x1], [y0, y1], [z_glass1, z_bar1], print);
+    ctx.cube([x0, x1], [y0, y0 + bw], [z_glass1, z_bar1], print);
+    ctx.cube([x0, x1], [y1 - bw, y1], [z_glass1, z_bar1], print);
+    let mx = f64::midpoint(x0, x1);
+    ctx.cube(
+        [mx - bw / 2.0, mx + bw / 2.0],
+        [y0, y1],
+        [z_glass1, z_bar1],
+        print,
+    );
+    let inner_h = y1 - y0;
+    for k in 1..=2 {
+        let y = y0 + inner_h * f64::from(k) / 3.0;
+        ctx.cube(
+            [x0, x1],
+            [y - bw / 2.0, y + bw / 2.0],
+            [z_glass1, z_bar1],
+            print,
+        );
+    }
+    let inset = 8.0_f64.min((x1 - x0) * 0.2).max(handle_r + 1.0);
+    let hx = if hinge_right { x0 + inset } else { x1 - inset };
+    let handle_h = 40.0_f64.min(h * 0.25).max(16.0).min((y1 - y0) * 0.6);
+    let hy0 = (105.0 - handle_h / 2.0).clamp(y0 + 8.0, (y1 - handle_h - 8.0).max(y0 + 1.0));
+    ctx.m
+        .cylinder([hx, hy0, z_handle], Axis::Y, handle_h, handle_r, metal);
+    let post = z_handle - handle_r - z_glass1;
+    if post > 0.25 {
+        let post_r = 0.45_f64.min(handle_r * 0.6);
+        for y in [hy0 + 4.0, hy0 + handle_h - 4.0] {
+            ctx.m
+                .cylinder([hx, y, z_glass1], Axis::Z, post, post_r, metal);
         }
     }
 }
@@ -2246,7 +2379,7 @@ pub(crate) fn solid(shape: &newera_core::SolidShape, piece: &Furniture, color: R
 
 #[cfg(test)]
 mod solid_tests {
-    use newera_core::{Furniture, SolidShape};
+    use newera_core::{Furniture, FurnitureId, Point2, SolidShape};
 
     use crate::mesh::Rgb;
 
@@ -2310,6 +2443,39 @@ mod solid_tests {
         // The plan swings the leaf from the left jamb (−x), or the right one.
         assert!(handle_x(false) > 20.0, "{}", handle_x(false));
         assert!(handle_x(true) < -20.0, "{}", handle_x(true));
+    }
+
+    #[test]
+    fn a_loft_slider_has_its_pull_bar_on_the_room_side() {
+        let piece = crate::find("door-loft")
+            .unwrap()
+            .instantiate(FurnitureId(1), Point2::new(0.0, 0.0));
+        let mesh = crate::piece_mesh(&piece);
+        #[allow(clippy::cast_possible_truncation)]
+        let hw = piece.width as f32 / 2.0;
+        let interior: Vec<[f32; 3]> = mesh
+            .positions
+            .iter()
+            .copied()
+            .filter(|p| p[0].abs() < hw - 4.0 && (p[1] - 105.0).abs() < 25.0)
+            .collect();
+        let z_max = interior
+            .iter()
+            .map(|p| p[2])
+            .fold(f32::NEG_INFINITY, f32::max);
+        assert!(z_max > 0.0, "pull bar is on the room side, z={z_max}");
+        let xs: Vec<f32> = interior
+            .iter()
+            .filter(|p| (p[2] - z_max).abs() < 0.5)
+            .map(|p| p[0])
+            .collect();
+        assert!(!xs.is_empty());
+        #[allow(clippy::cast_precision_loss)]
+        let mean = xs.iter().sum::<f32>() / xs.len() as f32;
+        assert!(
+            mean > 20.0,
+            "pull bar should sit on the free edge, got {mean}"
+        );
     }
 
     #[test]

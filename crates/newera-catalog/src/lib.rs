@@ -166,7 +166,11 @@ pub enum Model {
     Basin,
     Shower,
     Bathtub,
+    /// Hydronic panel radiator: a box with vertical fins on the room side.
+    Radiator,
     Door,
+    /// Wall-mounted loft glass slider: six fields, a pull bar on the room side.
+    LoftSlidingDoor,
     Window {
         panes: u8,
     },
@@ -418,6 +422,7 @@ const WHITE: [u8; 3] = [236, 236, 232];
 const STEEL: [u8; 3] = [196, 199, 204];
 const DARK: [u8; 3] = [52, 54, 60];
 const ELECTRIC: [u8; 3] = [236, 234, 228];
+const HEATING: &str = "radiador radiator aquecedor aquecimento calefacao heater heating heizung plattenheizung plattenheizkorper heizkorper hvac termo painel panel";
 
 use Category as C;
 
@@ -541,8 +546,8 @@ pub static CATALOG: &[CatalogItem] = &[
             C::Living,
             [60.0, 10.0, 50.0],
             WHITE,
-            Model::Box,
-            "radiador radiator aquecedor aquecimento calefacao heater heating hvac termo painel panel agua water hidronico",
+            Model::Radiator,
+            HEATING,
         ),
         15.0,
     ),
@@ -553,8 +558,8 @@ pub static CATALOG: &[CatalogItem] = &[
             C::Living,
             [100.0, 10.0, 50.0],
             WHITE,
-            Model::Box,
-            "radiador radiator aquecedor aquecimento calefacao heater heating hvac termo painel panel agua water hidronico",
+            Model::Radiator,
+            HEATING,
         ),
         15.0,
     ),
@@ -565,8 +570,8 @@ pub static CATALOG: &[CatalogItem] = &[
             C::Living,
             [120.0, 10.0, 50.0],
             WHITE,
-            Model::Box,
-            "radiador radiator aquecedor aquecimento calefacao heater heating hvac termo painel panel agua water hidronico",
+            Model::Radiator,
+            HEATING,
         ),
         15.0,
     ),
@@ -578,7 +583,7 @@ pub static CATALOG: &[CatalogItem] = &[
             [100.0, 10.0, 45.0],
             WHITE,
             Model::Box,
-            "radiador radiator aquecedor aquecimento calefacao heater heating hvac termo convector convetor eletrico electric",
+            "radiador radiator aquecedor aquecimento calefacao heater heating heizung hvac termo convector convetor eletrico electric",
         ),
         15.0,
     ),
@@ -1011,7 +1016,19 @@ pub static CATALOG: &[CatalogItem] = &[
         [170.0, 75.0, 55.0],
         WHITE,
         Model::Bathtub,
-        "bathtub banheira",
+        "bathtub banheira badewanne wanne bath",
+    ),
+    raised(
+        item(
+            "radiator-bath",
+            "Aquecedor de placa",
+            C::Bathroom,
+            [60.0, 10.0, 60.0],
+            WHITE,
+            Model::Radiator,
+            HEATING,
+        ),
+        15.0,
     ),
     // Laundry
     item(
@@ -1101,6 +1118,20 @@ pub static CATALOG: &[CatalogItem] = &[
         ),
         OpeningKind::Door,
         2,
+        true,
+    ),
+    opening(
+        item(
+            "door-loft",
+            "Porta de correr loft",
+            C::DoorsWindows,
+            [102.5, 15.0, 220.0],
+            [22, 22, 24],
+            Model::LoftSlidingDoor,
+            "loft sliding schiebetur glasschiebetur stabgriff stange esg 6 felder",
+        ),
+        OpeningKind::Door,
+        1,
         true,
     ),
     opening(
@@ -2010,12 +2041,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_loft_slider_is_found_by_its_name() {
+        assert_eq!(search("loft")[0].id, "door-loft");
+        assert_eq!(search("stabgriff")[0].id, "door-loft");
+        let item = find("door-loft").unwrap();
+        assert_eq!(item.size, [102.5, 15.0, 220.0]);
+        assert_eq!(item.opening.map(|o| (o.leaves, o.sliding)), Some((1, true)));
+    }
+
+    #[test]
     fn a_radiator_is_found_in_either_language() {
         for q in [
             "radiator",
             "radiador",
             "aquecedor",
             "heater convector",
+            "heizung",
             "hvac",
         ] {
             let first = search(q)[0];
@@ -2117,6 +2158,7 @@ mod tests {
             "door",
             "door-double",
             "door-sliding",
+            "door-loft",
             "garage-door",
             "passage",
             "window",
@@ -2294,6 +2336,9 @@ mod tests {
         }
         // Several words: any of them, best match first.
         assert_eq!(ids("box vidro chuveiro").first(), Some(&"shower-glass"));
+        assert_eq!(ids("badewanne").first(), Some(&"bathtub"));
+        assert!(ids("plattenheizung").contains(&"radiator-bath"));
+        assert_eq!(find("radiator-bath").unwrap().category, Category::Bathroom);
         assert!(ids("cama casal").contains(&"bed-double"));
         assert!(ids("window").contains(&"window"));
         assert_eq!(search("").len(), CATALOG.len());
