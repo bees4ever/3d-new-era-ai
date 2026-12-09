@@ -38,6 +38,9 @@ pub(crate) enum Tool {
     Esmog,
     Dimensions,
     Labels,
+    /// Turning stairs: click where they start below, then where they
+    /// arrive above; height, turn and steps in the dialog.
+    Stairs,
     /// Free lines: annotations, conduits, pipes.
     Lines,
     /// Mark two points of known distance on the background image.
@@ -57,6 +60,11 @@ pub(crate) enum PlanEvent {
     },
     /// A piece was placed; the placement tool is done.
     Placed(ElementId),
+    /// The two points of a new turning stair: start below, arrival above.
+    NewStair {
+        bottom: Point2,
+        top: Point2,
+    },
     Status(String),
 }
 
@@ -105,6 +113,8 @@ pub(crate) struct PlanView {
     room_points: Vec<Point2>,
     line_points: Vec<Point2>,
     dim_points: Vec<Point2>,
+    /// Where a stair being drawn starts.
+    stair_start: Option<Point2>,
     calibration: Vec<Point2>,
     typed_length: String,
     /// Screen area of the last frame, for tests and zoom commands.
@@ -137,6 +147,7 @@ impl PlanView {
         self.room_points.clear();
         self.line_points.clear();
         self.dim_points.clear();
+        self.stair_start = None;
         self.calibration.clear();
         self.typed_length.clear();
     }
@@ -146,6 +157,7 @@ impl PlanView {
             || !self.room_points.is_empty()
             || !self.line_points.is_empty()
             || !self.dim_points.is_empty()
+            || self.stair_start.is_some()
             || !self.calibration.is_empty()
     }
 
@@ -572,6 +584,31 @@ impl PlanView {
                         }
                     }
                     overlays.push(Overlay::Ghost(ghost));
+                }
+            }
+            Tool::Stairs => {
+                if let Some(p) = raw {
+                    let snapped = if magnetism {
+                        magnet::snap_point(&home, p, zoom, &[])
+                    } else {
+                        p
+                    };
+                    if response.clicked_by(PointerButton::Primary) {
+                        match self.stair_start.take() {
+                            None => self.stair_start = Some(snapped),
+                            Some(bottom) if bottom.distance(snapped) > 1.0 => {
+                                events.push(PlanEvent::NewStair {
+                                    bottom,
+                                    top: snapped,
+                                });
+                            }
+                            Some(bottom) => self.stair_start = Some(bottom),
+                        }
+                    }
+                    if let Some(bottom) = self.stair_start {
+                        overlays.push(Overlay::Measure(bottom, snapped));
+                    }
+                    overlays.push(Overlay::Cross(snapped));
                 }
             }
             Tool::Calibrate => {
@@ -1546,6 +1583,27 @@ mod tests {
         assert!(zones[0].points.len() >= 3);
         assert!(zones[0].value.is_none());
         assert!((zones[0].height - 250.0).abs() < 0.5);
+    }
+
+    #[test]
+    fn stair_tool_asks_for_the_stair_after_bottom_and_top() {
+        let mut h = harness(Home::default(), Tool::Stairs);
+        click(&mut h, (0.0, 0.0));
+        assert!(h.state().events.is_empty());
+        click(&mut h, (250.0, 300.0));
+        let stairs: Vec<_> = h
+            .state()
+            .events
+            .iter()
+            .filter_map(|e| match e {
+                PlanEvent::NewStair { bottom, top } => Some((*bottom, *top)),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(stairs.len(), 1, "{:?}", h.state().events);
+        let (bottom, top) = stairs[0];
+        assert!(bottom.distance(Point2::new(0.0, 0.0)) < 2.0, "{bottom:?}");
+        assert!(top.distance(Point2::new(250.0, 300.0)) < 2.0, "{top:?}");
     }
 
     #[test]

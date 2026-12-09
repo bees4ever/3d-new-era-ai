@@ -1503,6 +1503,7 @@ impl NewEraApp {
                 (Key::E, Tool::Esmog),
                 (Key::D, Tool::Dimensions),
                 (Key::T, Tool::Labels),
+                (Key::S, Tool::Stairs),
                 (Key::L, Tool::Lines),
             ] {
                 if ctx.input(|i| i.key_pressed(key) && i.modifiers.is_none()) {
@@ -2441,6 +2442,10 @@ impl NewEraApp {
         for event in events {
             match event {
                 PlanEvent::Modify(ids) => self.open_modify(&ids),
+                PlanEvent::NewStair { bottom, top } => {
+                    let form = crate::stairs::StairForm::new(&self.document.read(), bottom, top);
+                    self.dialog = Some(Dialog::Stair(form));
+                }
                 PlanEvent::NewLabel(at) => {
                     self.dialog = Some(Dialog::NewLabel {
                         at,
@@ -2621,7 +2626,7 @@ impl NewEraApp {
     }
 }
 
-pub(crate) const TOOLS: [(Tool, &str, &str, &str); 8] = [
+pub(crate) const TOOLS: [(Tool, &str, &str, &str); 9] = [
     (Tool::Select, icon::CURSOR, "Selecionar", "V"),
     (Tool::Pan, icon::HAND, "Mover vista", "H"),
     (Tool::Walls, icon::WALL, "Criar paredes", "W"),
@@ -2629,6 +2634,7 @@ pub(crate) const TOOLS: [(Tool, &str, &str, &str); 8] = [
     (Tool::Esmog, icon::LIGHTNING, "Medições de esmog", "E"),
     (Tool::Dimensions, icon::RULER, "Criar cotas", "D"),
     (Tool::Labels, icon::TEXT_T, "Adicionar texto", "T"),
+    (Tool::Stairs, icon::STAIRS, "Escada com curva", "S"),
     (Tool::Lines, icon::LINE_SEGMENTS, "Desenhar linhas", "L"),
 ];
 
@@ -2651,6 +2657,9 @@ fn tool_hint(tool: Tool) -> &'static str {
             "Clique início e fim, mova para afastar e clique · duplo clique numa parede cota a parede",
         ),
         Tool::Labels => crate::i18n::tr("Clique onde o texto deve ficar"),
+        Tool::Stairs => crate::i18n::tr(
+            "Clique onde a escada começa embaixo e onde chega em cima · altura, giro e degraus no diálogo",
+        ),
         Tool::Lines => crate::i18n::tr(
             "Clique os pontos e duplo clique encerra · na Elétrica/Hidráulica a linha vira eletroduto/tubulação",
         ),

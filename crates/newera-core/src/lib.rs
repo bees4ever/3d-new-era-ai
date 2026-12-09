@@ -17,8 +17,8 @@ mod detect;
 mod document;
 pub mod electrical;
 mod elements;
-mod esmog;
 mod error;
+mod esmog;
 pub mod front;
 mod furniture;
 mod geometry;
@@ -41,6 +41,7 @@ mod project;
 mod roof_fit;
 pub mod routing;
 mod solid;
+pub mod stairs;
 pub mod standards;
 mod style;
 pub mod tape;
@@ -70,8 +71,8 @@ pub use elements::{
     BackgroundImage, Baseboard, Compass, Dimension, Element, Hold, Label, Level, Room, RoomUse,
     Wall,
 };
-pub use esmog::{ESMOG_UNITS, EsmogZone};
 pub use error::{CoreError, CoreResult};
+pub use esmog::{ESMOG_UNITS, EsmogZone};
 pub use furniture::{
     FarModel, Furniture, Light, LightSource, Measure, ModelMaterial, ModelPart, ModelTransform,
     Opening, OpeningKind, PieceInfo, PieceLocks, Reference, Sash, SolidShape, WallCut, WallCutOut,

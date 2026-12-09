@@ -533,6 +533,18 @@ pub fn plan_scene(home: &Home, options: &SceneOptions) -> Scene {
             &options_for(discipline_of(piece)),
         );
     }
+    for stair in home
+        .furniture
+        .iter()
+        .filter(|f| f.visible && f.stair.is_some())
+    {
+        let color = if options.selected.contains(&stair.id.into()) {
+            palette.selection
+        } else {
+            palette.furniture_line
+        };
+        walking_line_items(&mut scene, stair, color);
+    }
 
     let cuts = home.wall_cuts();
     for ((wall, outline), wall_cuts) in home.walls.iter().zip(home.wall_outlines()).zip(&cuts) {
@@ -787,6 +799,61 @@ fn load_schedule_items(scene: &mut Scene, home: &Home) {
 }
 
 /// Architectural symbol of a piece, placed and rotated on the plan.
+/// The walking line of a turning stair: a dot where it starts, an arrow
+/// where it arrives.
+fn walking_line_items(scene: &mut Scene, stair: &Furniture, color: Color) {
+    let Some(Ok(plan)) = newera_core::stairs::layout_of(stair) else {
+        return;
+    };
+    let owner = Some(stair.id.into());
+    let line = &plan.walking;
+    let (Some(&start), Some(&end)) = (line.first(), line.last()) else {
+        return;
+    };
+    let before = line[line.len() - 2];
+    scene.push(
+        owner,
+        Primitive::Line {
+            points: line.clone(),
+            closed: false,
+            color,
+            width: Size::Px(1.2),
+        },
+    );
+    let r = 4.0;
+    scene.push(
+        owner,
+        Primitive::Line {
+            points: (0..16)
+                .map(|i| {
+                    let a = f64::from(i) / 16.0 * std::f64::consts::TAU;
+                    Point2::new(start.x + r * a.cos(), start.y + r * a.sin())
+                })
+                .collect(),
+            closed: true,
+            color,
+            width: Size::Px(1.2),
+        },
+    );
+    let len = before.distance(end).max(1e-9);
+    let (dx, dy) = ((end.x - before.x) / len, (end.y - before.y) / len);
+    let head = 14.0;
+    let back = Point2::new(end.x - dx * head, end.y - dy * head);
+    scene.push(
+        owner,
+        Primitive::Line {
+            points: vec![
+                Point2::new(back.x - dy * head * 0.45, back.y + dx * head * 0.45),
+                end,
+                Point2::new(back.x + dy * head * 0.45, back.y - dx * head * 0.45),
+            ],
+            closed: false,
+            color,
+            width: Size::Px(1.2),
+        },
+    );
+}
+
 pub fn furniture_items(scene: &mut Scene, piece: &Furniture, selected: bool, palette: &Palette) {
     let owner = Some(piece.id.into());
     let to_plan = |pts: &[(f64, f64)]| pts.iter().map(|p| piece.to_plan(*p)).collect::<Vec<_>>();

@@ -52,7 +52,12 @@ pub fn stair_holes(home: &Home, level: Option<LevelId>) -> Vec<Vec<Point2>> {
             let base = home.elevation_of(f.level);
             base < floor - 1.0 && base + f.elevation + f.height >= floor - 1.0
         })
-        .map(|f| f.footprint().to_vec())
+        .map(|f| {
+            // A turning stair opens only its own L or U, not its whole box.
+            crate::stairs::layout_of(f)
+                .and_then(Result::ok)
+                .map_or_else(|| f.footprint().to_vec(), |plan| plan.outline)
+        })
         .collect()
 }
 

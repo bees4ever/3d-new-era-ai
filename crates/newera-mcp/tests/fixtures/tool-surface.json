@@ -528,11 +528,11 @@
           "properties": {
             "a": {
               "$ref": "#/$defs/Point2",
-              "description": "Start of a free dimension, `[x,y]` cm"
+              "description": "Start of a free dimension"
             },
             "b": {
               "$ref": "#/$defs/Point2",
-              "description": "End of a free dimension, `[x,y]` cm"
+              "description": "End of a free dimension"
             },
             "chain": {
               "description": "With `wall`: one dimension per wall piece and opening along the face",
@@ -576,6 +576,7 @@
               "type": "number"
             },
             "name": {
+              "description": "Zone name",
               "type": "string"
             },
             "pts": {
@@ -586,9 +587,11 @@
               "type": "array"
             },
             "unit": {
+              "description": "E.g. `V/m`",
               "type": "string"
             },
             "value": {
+              "description": "Reading",
               "type": "number"
             }
           },
@@ -605,7 +608,7 @@
             },
             "at": {
               "$ref": "#/$defs/Point2",
-              "description": "Center of the text, `[x,y]` cm"
+              "description": "Center of the text"
             },
             "elev": {
               "description": "Height cm in 3D",
@@ -822,7 +825,7 @@
           "properties": {
             "at": {
               "$ref": "#/$defs/Point2",
-              "description": "Center on the plan, `[x,y]` cm"
+              "description": "Center on the plan"
             },
             "d": {
               "description": "Size across the ridge, cm",
@@ -842,11 +845,11 @@
           "properties": {
             "a": {
               "$ref": "#/$defs/Point2",
-              "description": "With `profile`: where the sweep starts, `[x,y]` cm"
+              "description": "With `profile`: where the sweep starts"
             },
             "b": {
               "$ref": "#/$defs/Point2",
-              "description": "With `profile`: where the sweep ends, `[x,y]` cm"
+              "description": "With `profile`: where the sweep ends"
             },
             "color": {
               "description": "`[r,g,b]`",
@@ -4388,7 +4391,7 @@
       "readOnlyHint": false,
       "title": "Place furniture, doors and windows"
     },
-    "description": "Place catalog items, or copy=<id> of a piece already in the project (model, finish and parts; `catalog` scope=project lists them). at=[x,y] is the center (doors and windows near a wall snap into it; into=[x,y] picks the swing side); wall=<id> (+along cm) puts doors and windows in a wall, or furniture with its back to it. facing=+x|-x|+y|-y|[x,y]|<id> turns the front toward a side, point or element, preferred to angle (clockwise degrees, y down: 0 front to +y, 90 to -x, 180 to -y, 270 to +x); a piece whose back belongs on a wall, put within 30 cm of one with neither, turns its back to it. The reply says where fronts ended: faces=f3:+y(seat), turned=f3:back to w2. Ceiling pieces hang from the ceiling the 3D draws and follow it: a pendant takes elev (shade bottom, ~150-160 over a table) or h (drop). w/d/h, pitch/roll, mat, opacity; defaults {…} fills every item; px=true reads background pixels. cat=beam with a,b=[x,y,z] makes rafters and posts. dry=true answers what it would add, the clearances and the findings, without writing.",
+    "description": "Place catalog items, or copy=<id> of a piece already in the project (model, finish and parts; `catalog` scope=project lists them). at=[x,y] is the center (doors and windows near a wall snap into it; into=[x,y] picks the swing side); wall=<id> (+along cm) puts doors and windows in a wall, or furniture with its back to it. facing=+x|-x|+y|-y|[x,y]|<id> turns the front toward a side, point or element, preferred to angle (clockwise degrees, y down: 0 front to +y, 90 to -x, 180 to -y, 270 to +x); a piece whose back belongs on a wall, put within 30 cm of one with neither, turns its back to it. The reply says where fronts ended: faces=f3:+y(seat), turned=f3:back to w2. Ceiling pieces hang from the ceiling the 3D draws and follow it: a pendant takes elev (shade bottom, ~150-160 over a table) or h (drop). w/d/h, pitch/roll, mat, opacity; defaults {…} fills every item; px=true reads background pixels. cat=beam with a,b=[x,y,z] makes rafters and posts; cat=stairs-turn from foot a to top b a stair turning 90° or 180°. dry=true answers what it would add, the clearances and the findings, without writing.",
     "inputSchema": {
       "$defs": {
         "Dry": {
@@ -4471,7 +4474,7 @@
         "PlaceSpec": {
           "properties": {
             "a": {
-              "description": "With `cat:\"beam\"`: end points `[x,y,z]` cm (z above the storey floor); `w`×`h` is the section (default 10×20)",
+              "description": "With `cat:\"beam\"`: end points `[x,y,z]` cm (z above the storey floor); `w`×`h` is the section (default 10×20). `cat:\"stairs-turn\"`: foot",
               "items": {
                 "type": "number"
               },
@@ -4492,7 +4495,7 @@
               "description": "Center on the plan, optional with `wall`; a door or window `at` a point near a wall snaps into it"
             },
             "b": {
-              "description": "With `cat:\"beam\"`: the other end point `[x,y,z]` cm",
+              "description": "With `cat:\"beam\"`: the other end point `[x,y,z]` cm. Stairs: top",
               "items": {
                 "type": "number"
               },
@@ -4587,9 +4590,17 @@
               "description": "Tilt around the depth axis, degrees",
               "type": "number"
             },
+            "steps": {
+              "description": "Stairs: riser count (default: 18 cm risers)",
+              "type": "integer"
+            },
             "stretch": {
               "description": "With `model`: w/d/h may stretch it unevenly; otherwise one or two of them scale it evenly",
               "type": "boolean"
+            },
+            "turn": {
+              "description": "Stairs: 90 or 180 (default: what fits), negative turns left",
+              "type": "integer"
             },
             "unit": {
               "description": "With `model`: unit of its numbers, `m`, `cm`, `mm` or `in` (default: guessed from its size)",

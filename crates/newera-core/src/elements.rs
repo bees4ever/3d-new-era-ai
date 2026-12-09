@@ -4,9 +4,9 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::error::{CoreError, CoreResult};
+use crate::esmog::EsmogZone;
 use crate::furniture::Furniture;
 use crate::geometry::{Point2, polygon_area};
-use crate::esmog::EsmogZone;
 use crate::ids::{DimensionId, ElementId, LabelId, LevelId, RoomId, WallId};
 use crate::materials::Material;
 use crate::style::{Polyline, Properties, TextStyle, is_default, is_zero};
