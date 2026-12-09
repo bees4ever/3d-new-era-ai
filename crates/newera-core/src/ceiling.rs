@@ -254,10 +254,16 @@ pub fn room_ceiling(home: &Home, room: &Room) -> Vec<CeilingTriangle> {
     let roofs: Vec<_> = home
         .furniture
         .iter()
-        .filter(|f| home.resolve_level(f.level) == level && home.shown_in_3d(f.discipline, None))
+        .filter(|f| {
+            home.resolve_level(f.level) == level
+                && home.shown_in_3d(crate::electrical::discipline_of(f), None)
+        })
         .flat_map(|top| {
             top.visible_leaves().into_iter().filter(move |leaf| {
-                home.shown_in_3d(leaf.discipline, crate::layer_in_group(top, leaf))
+                home.shown_in_3d(
+                    crate::electrical::discipline_of(leaf),
+                    crate::layer_in_group(top, leaf),
+                )
             })
         })
         .filter(|f| {

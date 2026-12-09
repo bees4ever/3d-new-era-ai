@@ -242,9 +242,9 @@ fn layers(app: &mut NewEraApp, ui: &mut egui::Ui) {
             home.furniture
                 .iter()
                 .flat_map(|top| {
-                    top.flatten()
-                        .into_iter()
-                        .filter(move |leaf| leaf.discipline.or(top.discipline) == Some(d))
+                    top.flatten().into_iter().filter(move |leaf| {
+                        newera_core::electrical::discipline_of(leaf).or(top.discipline) == Some(d)
+                    })
                 })
                 .count()
                 + home
@@ -473,7 +473,7 @@ pub(crate) fn quantity_rows(home: &Home) -> Vec<QuantityRow> {
         std::collections::BTreeMap::new();
     for top in &home.furniture {
         for piece in top.flatten() {
-            if let Some(d) = piece.discipline.or(top.discipline) {
+            if let Some(d) = newera_core::electrical::discipline_of(piece).or(top.discipline) {
                 *counts
                     .entry((d, newera_catalog::quantity_name(piece)))
                     .or_default() += 1;

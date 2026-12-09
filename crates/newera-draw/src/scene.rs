@@ -7,6 +7,7 @@
 use std::collections::HashSet;
 
 use newera_catalog::{SymbolShape, plan_symbol};
+use newera_core::electrical::discipline_of;
 use newera_core::{
     Compass, Dimension, ElementId, EsmogZone, Furniture, Home, Label, LengthUnit, Point2, Room,
     Wall, cut_outline, polygon_centroid, triangulate,
@@ -463,7 +464,7 @@ pub fn plan_scene(home: &Home, options: &SceneOptions) -> Scene {
                     (piece, selected)
                 })
         })
-        .filter(|(f, _)| !f.is_opening() && shown(f.discipline))
+        .filter(|(f, _)| !f.is_opening() && shown(discipline_of(f)))
         .collect();
     pieces.sort_by(|(a, _), (b, _)| (a.elevation + a.height).total_cmp(&(b.elevation + b.height)));
     for (piece, selected) in &pieces {
@@ -504,7 +505,11 @@ pub fn plan_scene(home: &Home, options: &SceneOptions) -> Scene {
                     path,
                     min: Point2::new(piece.position.x - hw, piece.position.y - hd),
                     max: Point2::new(piece.position.x + hw, piece.position.y + hd),
-                    opacity: if dimmed(piece.discipline) { 0.35 } else { 1.0 },
+                    opacity: if dimmed(discipline_of(piece)) {
+                        0.35
+                    } else {
+                        1.0
+                    },
                     angle: piece.angle,
                 },
             );
@@ -521,7 +526,12 @@ pub fn plan_scene(home: &Home, options: &SceneOptions) -> Scene {
             }
             continue;
         }
-        furniture_items(&mut scene, piece, *selected, &options_for(piece.discipline));
+        furniture_items(
+            &mut scene,
+            piece,
+            *selected,
+            &options_for(discipline_of(piece)),
+        );
     }
 
     let cuts = home.wall_cuts();
@@ -1260,7 +1270,7 @@ fn legend_items(scene: &mut Scene, home: &Home, options: &SceneOptions) {
     let mut used: BTreeMap<(newera_core::Discipline, String), (Furniture, usize)> = BTreeMap::new();
     for top in &home.furniture {
         for piece in top.flatten() {
-            let Some(d) = piece.discipline.or(top.discipline) else {
+            let Some(d) = discipline_of(piece).or(top.discipline) else {
                 continue;
             };
             if home.hidden_disciplines.contains(&d) {

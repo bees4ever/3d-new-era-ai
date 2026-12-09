@@ -693,9 +693,9 @@ fn photo_lights(home: &newera_core::Home) -> Vec<photo::PointLight> {
             };
             owner.visible
                 && levels.contains(&home.resolve_level(owner.level))
-                && home.shown_in_3d(owner.discipline, None)
+                && home.shown_in_3d(newera_core::electrical::discipline_of(owner), None)
                 && home.shown_in_3d(
-                    source.discipline,
+                    newera_core::electrical::discipline_of(source),
                     newera_core::layer_in_group(owner, source),
                 )
         })

@@ -1033,7 +1033,7 @@ fn is_wall_fixture(piece: &Furniture) -> bool {
     if wall_mounted(&piece.catalog) {
         return true;
     }
-    if piece.discipline == Some(crate::style::Discipline::Electrical) {
+    if crate::electrical::discipline_of(piece) == Some(crate::style::Discipline::Electrical) {
         return true;
     }
     // Imported Schuko, sconces, and the like: a shallow box on the face.

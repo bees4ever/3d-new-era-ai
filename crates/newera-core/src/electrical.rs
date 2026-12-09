@@ -93,7 +93,60 @@ impl PointKind {
     }
 }
 
-/// The kind of a piece of the electrical project, from its catalog entry.
+/// The point an imported model or a drawn box stands for, by its name: a
+/// realistic Schuko socket or rocker switch put in place of the catalog
+/// symbol is the same point of the electrical project. Only small pieces
+/// (a cover plate, not a cooker that mentions its connection).
+fn named_point(piece: &Furniture) -> Option<PointKind> {
+    if !matches!(piece.catalog.as_str(), "imported" | "box" | "solid" | "")
+        || piece.is_group()
+        || piece.width.max(piece.height) > 40.0
+    {
+        return None;
+    }
+    let name = crate::annotations::fold(&piece.name);
+    let has = |words: &[&str]| words.iter().any(|w| name.contains(w));
+    Some(
+        if has(&["steckdose", "schuko", "socket", "outlet", "tomada"]) {
+            PointKind::Outlet
+        } else if has(&[
+            "herdanschluss",
+            "anschlussdose",
+            "gerateanschluss",
+            "geraeteanschluss",
+            "zuleitung",
+            "appliance connection",
+            "ponto de forca",
+        ]) {
+            PointKind::Dedicated
+        } else if has(&["schalter", "switch", "interruptor", "dimmer", "taster"]) {
+            PointKind::Switch
+        } else if has(&["rj45", "netzwerk", "network", "datendose", "ponto de rede"]) {
+            PointKind::Network
+        } else if has(&[
+            "antennendose",
+            "tv-dose",
+            "tv dose",
+            "tv outlet",
+            "ponto de tv",
+        ]) {
+            PointKind::Tv
+        } else {
+            return None;
+        },
+    )
+}
+
+/// The project a piece belongs to: the one written on it, or the electrical
+/// one for a model named as an electrical point ([`point_kind`]).
+pub fn discipline_of(piece: &Furniture) -> Option<Discipline> {
+    piece
+        .discipline
+        .or_else(|| named_point(piece).map(|_| Discipline::Electrical))
+}
+
+/// The kind of a piece of the electrical project, from its catalog entry,
+/// or for an imported model from its name.
 pub fn point_kind(piece: &Furniture) -> PointKind {
     match piece.catalog.as_str() {
         "light-ceiling" | "light-wall" | "downlight" | "pendant" | "led-panel" | "led-strip" => {
@@ -112,7 +165,7 @@ pub fn point_kind(piece: &Furniture) -> PointKind {
             PointKind::Automation
         }
         _ if piece.light.is_some() => PointKind::Lighting,
-        _ => PointKind::Other,
+        _ => named_point(piece).unwrap_or(PointKind::Other),
     }
 }
 
@@ -651,8 +704,9 @@ pub fn points(home: &Home) -> Vec<Point> {
     let lights_in = |room: RoomId| {
         view.furniture
             .iter()
-            .flat_map(Furniture::flatten)
-            .filter(|f| f.discipline == Some(Discipline::Electrical) || f.light.is_some())
+            .flat_map(Furniture::visible_leaves)
+            .filter(|f| discipline_of(f) == Some(Discipline::Electrical) || f.light.is_some())
+            .filter(|f| f.width.max(f.height) >= 2.0)
             .filter(|f| point_kind(f) == PointKind::Lighting && !f.properties.contains_key(VA_KEY))
             .filter(|f| room_of(f.position).is_some_and(|r| r.id == room))
             .count()
@@ -661,8 +715,12 @@ pub fn points(home: &Home) -> Vec<Point> {
     let mut pieces: Vec<&Furniture> = view
         .furniture
         .iter()
-        .flat_map(Furniture::flatten)
-        .filter(|f| f.discipline == Some(Discipline::Electrical) || f.light.is_some())
+        // A hidden point is not in the project: a realistic model often
+        // stands in for the catalog symbol it hides.
+        .flat_map(Furniture::visible_leaves)
+        .filter(|f| discipline_of(f) == Some(Discipline::Electrical) || f.light.is_some())
+        // Nor is a helper under 2 cm: where a lamp model's light leaves it.
+        .filter(|f| f.width.max(f.height) >= 2.0)
         .collect();
     pieces.sort_by(|a, b| {
         (a.position.y, a.position.x)
@@ -2067,6 +2125,69 @@ mod tests {
         assert_eq!(class_in(&home, &home.rooms[0]), Wet::Living);
         home.furniture[0].visible = true;
         assert_eq!(class_in(&home, &home.rooms[0]), Wet::Bathroom);
+    }
+
+    #[test]
+    fn a_model_named_as_a_point_is_that_point_and_a_hidden_symbol_is_not() {
+        let model = |id: u64, name: &str, size: f64| Furniture {
+            id: FurnitureId(id),
+            catalog: "imported".into(),
+            name: name.into(),
+            width: size,
+            depth: 1.0,
+            height: size,
+            ..Furniture::default()
+        };
+        let kinds = |home: &Home| {
+            let mut k: Vec<(u64, PointKind)> =
+                points(home).iter().map(|p| (p.id.0, p.kind)).collect();
+            k.sort_by_key(|p| p.0);
+            k
+        };
+        let mut home = Home::default();
+        home.furniture.extend([
+            model(1, "SCHUKO-Steckdose reinweiß (Optik zu f9)", 8.0),
+            model(2, "Wippschalter reinweiß", 8.0),
+            model(3, "RJ45-Dose reinweiß", 8.0),
+            model(4, "Herdanschlussdose Kochfeld", 8.0),
+            // A cooker is no connection box, whatever its name says.
+            model(5, "Holzherd mit Anschlussdose", 90.0),
+            model(6, "Vase", 8.0),
+        ]);
+        let mut emitter = model(7, "Lichtaustritt unten", 1.0);
+        emitter.light = Some(crate::Light {
+            power: 0.5,
+            sources: Vec::new(),
+            source_materials: Vec::new(),
+            lumens: None,
+            watts: None,
+            lamp: None,
+            kelvin: None,
+            beam: None,
+            area: None,
+            panel_upward: None,
+        });
+        home.furniture.push(emitter);
+        let mut symbol = point(9, "outlet-mid", (0.0, 0.0), None);
+        symbol.visible = false;
+        home.furniture.push(symbol);
+        assert_eq!(
+            kinds(&home),
+            [
+                (1, PointKind::Outlet),
+                (2, PointKind::Switch),
+                (3, PointKind::Network),
+                (4, PointKind::Dedicated),
+            ]
+        );
+        assert_eq!(
+            discipline_of(&home.furniture[0]),
+            Some(Discipline::Electrical)
+        );
+        assert_eq!(discipline_of(&home.furniture[4]), None);
+        assert_eq!(discipline_of(&home.furniture[5]), None);
+        home.furniture[7].visible = true;
+        assert_eq!(kinds(&home).len(), 5, "shown again, it counts again");
     }
 
     fn point(id: u64, catalog: &str, at: (f64, f64), circuit: Option<&str>) -> Furniture {

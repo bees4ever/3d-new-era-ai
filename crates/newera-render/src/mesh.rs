@@ -6,6 +6,7 @@
 
 use bytemuck::{Pod, Zeroable};
 use glam::{Vec3, Vec4};
+use newera_core::electrical::discipline_of;
 use newera_core::{
     ElementId, Furniture, FurnitureId, Home, LevelId, Material, Point2, Wall, WallCut, WallId,
 };
@@ -473,14 +474,14 @@ impl Mesh {
             let pieces: Vec<(&Furniture, Vec<&Furniture>)> = view
                 .furniture
                 .iter()
-                .filter(|top| home.shown_in_3d(top.discipline, None))
+                .filter(|top| home.shown_in_3d(discipline_of(top), None))
                 .map(|top| {
                     let leaves = top
                         .visible_leaves()
                         .into_iter()
                         .filter(|leaf| {
                             home.shown_in_3d(
-                                leaf.discipline,
+                                discipline_of(leaf),
                                 newera_core::layer_in_group(top, leaf),
                             )
                         })
