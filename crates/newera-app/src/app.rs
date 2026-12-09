@@ -1047,9 +1047,11 @@ impl NewEraApp {
         let ext = if kind.starts_with("pdf") { "pdf" } else { kind };
         let kind = kind.to_owned();
         let title = crate::i18n::shown(&name);
+        let words = sheet_words();
         let make = move || {
             let options = newera_draw::PdfOptions {
                 title,
+                words,
                 ..newera_draw::PdfOptions::default()
             };
             match kind.as_str() {
@@ -4374,5 +4376,42 @@ mod variant_tests {
         h.hover_at(egui::pos2(640.0, 400.0));
         h.run_steps(2);
         assert_eq!(widths(&h), at_rest);
+    }
+}
+
+/// The words of installation sheets in the language the window speaks.
+fn sheet_words() -> newera_draw::SheetWords {
+    use crate::i18n::{Lang, tr};
+    // Letters beside the water and connection symbols: cooker, appliance,
+    // cold, hot, waste.
+    let [cooker, appliance, cold, hot, waste] = match crate::i18n::lang() {
+        Lang::De => ["H", "E", "K", "W", "A"],
+        Lang::Pt => ["F", "E", "AF", "AQ", "EG"],
+        Lang::Es => ["C", "E", "AF", "AC", "D"],
+        Lang::Fr => ["C", "E", "EF", "EC", "EU"],
+        Lang::En => ["C", "E", "CW", "HW", "WW"],
+    };
+    newera_draw::SheetWords {
+        socket: tr("Tomada").into(),
+        double_socket: tr("Tomada dupla").into(),
+        switch: tr("Interruptor").into(),
+        light: tr("Arandela").into(),
+        network: tr("Ponto de rede").into(),
+        tv: tr("Ponto de TV").into(),
+        cooker: tr("Ligação do fogão").into(),
+        appliance: tr("Ligação de aparelho").into(),
+        cold: tr("Água fria").into(),
+        hot: tr("Água quente").into(),
+        waste: tr("Esgoto").into(),
+        water: tr("Ponto de água").into(),
+        other: tr("Outro ponto").into(),
+        cooker_letter: cooker.into(),
+        appliance_letter: appliance.into(),
+        cold_letter: cold.into(),
+        hot_letter: hot.into(),
+        waste_letter: waste.into(),
+        seen_from: tr("visto de {}").into(),
+        scale: tr("Escala").into(),
+        approx: tr("aprox.").into(),
     }
 }

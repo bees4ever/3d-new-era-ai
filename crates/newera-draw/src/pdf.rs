@@ -6,10 +6,16 @@ use std::fmt::Write as _;
 
 use newera_core::{Home, Point2, Wall};
 
-use crate::scene::{Align, Color, Primitive, Scene, Size, wall_elevations_scene, wall_page_title};
+use crate::elevation::{SheetWords, face_scene, face_title, faces_stacked, wall_faces};
+use crate::scene::{Align, Color, Primitive, Scene, Size};
 
-/// A4 portrait, centimeters.
-const A4_CM: [f64; 2] = [21.0, 29.7];
+/// A4 landscape, centimeters.
+const A4_CM: [f64; 2] = [29.7, 21.0];
+
+/// Scales an installation sheet may be drawn at, largest first.
+const SCALES: [f64; 12] = [
+    10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 75.0, 100.0, 150.0, 200.0, 250.0,
+];
 
 /// Points per centimeter of paper.
 const PT_PER_CM: f64 = 72.0 / 2.54;
@@ -24,6 +30,8 @@ pub struct PdfOptions {
     pub title: String,
     /// Size in points of one output pixel for pixel-sized strokes.
     pub pt_per_px: f64,
+    /// Words of installation sheets.
+    pub words: SheetWords,
 }
 
 impl Default for PdfOptions {
@@ -34,6 +42,7 @@ impl Default for PdfOptions {
             scale: None,
             title: String::new(),
             pt_per_px: 0.45,
+            words: SheetWords::default(),
         }
     }
 }
@@ -191,9 +200,17 @@ fn page_stream(scene: &Scene, options: &PdfOptions) -> String {
         }
     }
 
+    let words = &options.words;
     let scale_text = options.scale.map_or_else(
-        || format!("Scale approx. 1:{:.0}", PT_PER_CM / scale),
-        |d| format!("Scale 1:{d:.0}"),
+        || {
+            format!(
+                "{} {} 1:{:.0}",
+                words.scale,
+                words.approx,
+                PT_PER_CM / scale
+            )
+        },
+        |d| format!("{} 1:{d:.0}", words.scale),
     );
     let _ = writeln!(
         content,
@@ -270,31 +287,50 @@ pub fn to_pdf(scene: &Scene, options: &PdfOptions) -> Vec<u8> {
     pdf_from_pages(&[page_stream(scene, options)], options)
 }
 
-/// One wall per A4 portrait page, fitted, openings cut out.
+/// One installation sheet per wall face on A4 landscape: each face seen
+/// from its room, at the largest standard scale that fits the page.
 pub fn walls_to_a4_pdf(home: &Home, walls: &[Wall], options: &PdfOptions) -> Vec<u8> {
     let mut page = options.clone();
     page.paper_cm = A4_CM;
-    let streams: Vec<String> = if walls.is_empty() {
+    let avail = [
+        A4_CM[0] - 2.0 * page.margin_cm,
+        A4_CM[1] - 2.0 * page.margin_cm - 1.4,
+    ];
+    let faces = wall_faces(home, walls);
+    let streams: Vec<String> = if faces.is_empty() {
         vec![page_stream(&Scene::default(), &page)]
     } else {
-        walls
+        faces
             .iter()
-            .map(|wall| {
+            .map(|face| {
                 let mut one = page.clone();
-                one.title = wall_page_title(home, wall, &options.title);
-                page_stream(
-                    &wall_elevations_scene(home, std::slice::from_ref(wall)),
-                    &one,
-                )
+                one.title = face_title(home, face, &options.title);
+                let scene_at = |denominator: f64| {
+                    face_scene(home, face, denominator / PT_PER_CM, &options.words)
+                };
+                let fits = |scene: &Scene, denominator: f64| {
+                    scene.bounds().is_none_or(|(min, max)| {
+                        (max.x - min.x) / denominator <= avail[0]
+                            && (max.y - min.y) / denominator <= avail[1]
+                    })
+                };
+                let largest = SCALES[SCALES.len() - 1];
+                let (denominator, scene) = SCALES
+                    .iter()
+                    .map(|&d| (d, scene_at(d)))
+                    .find(|(d, scene)| fits(scene, *d))
+                    .unwrap_or_else(|| (largest, scene_at(largest)));
+                one.scale = Some(denominator);
+                page_stream(&scene, &one)
             })
             .collect()
     };
     pdf_from_pages(&streams, &page)
 }
 
-/// A3 PDF of every wall as an elevation (length x height), openings cut out.
+/// A3 PDF of every wall face stacked, fitted to the page.
 pub fn walls_to_pdf(home: &Home, walls: &[Wall], options: &PdfOptions) -> Vec<u8> {
-    to_pdf(&wall_elevations_scene(home, walls), options)
+    to_pdf(&faces_stacked(home, walls, &options.words), options)
 }
 
 #[cfg(test)]
@@ -416,10 +452,7 @@ mod tests {
         let text = String::from_utf8_lossy(&pdf);
         assert!(text.starts_with("%PDF-1.4"));
         assert!(text.contains("/Count 2"));
-        assert!(
-            text.contains("595.28") && text.contains("841.89"),
-            "{text:.80}"
-        );
+        assert!(text.contains("/MediaBox [0 0 841.89 595.28]"), "{text:.80}");
         assert!(text.contains(&format!("Casa / {a}")));
         assert!(text.contains(&format!("Casa / {b}")));
         assert!(text.contains(&format!("{a}  400x250 cm")));
@@ -460,12 +493,16 @@ mod tests {
         );
         let text = String::from_utf8_lossy(&pdf);
         assert!(text.contains("Tomada baixa"), "{text}");
-        assert!(text.contains("120 / 35"), "{text}");
-        assert!(text.contains("from start / from floor"), "{text}");
+        assert!(text.contains("(120) Tj"), "along the wall: {text}");
+        assert!(text.contains("(35) Tj"), "centre above the floor: {text}");
+        assert!(
+            text.contains("/MediaBox [0 0 841.89 595.28]"),
+            "A4 landscape"
+        );
     }
 
     #[test]
-    fn walls_a4_pdf_heading_has_the_room_and_ceiling_lamps() {
+    fn walls_a4_pdf_heading_has_the_room_and_leaves_ceiling_lamps_out() {
         let mut home = Home::default();
         let pts = [(0.0, 0.0), (400.0, 0.0), (400.0, 300.0), (0.0, 300.0)];
         let wall_ids: Vec<_> = (0..4).map(|_| home.new_wall_id()).collect();
@@ -506,8 +543,11 @@ mod tests {
         let text = String::from_utf8_lossy(&pdf);
         assert!(text.contains("Casa / Kitchen /"), "{text}");
         assert!(text.contains("Kitchen / "), "{text}");
-        assert!(text.contains("Pendant"), "{text}");
-        assert!(text.contains("Scale approx."), "{text}");
+        assert!(
+            !text.contains("Pendant"),
+            "a ceiling lamp is on no wall: {text}"
+        );
+        assert!(text.contains("Scale 1:"), "{text}");
         assert!(!text.contains("Escala"), "{text}");
         assert!(!text.contains("paredes"), "{text}");
     }

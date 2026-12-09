@@ -996,6 +996,9 @@ pub struct WallFixture {
     pub height: f64,
     pub name: String,
     pub catalog: String,
+    /// Which face it is on: `1` left of the wall's start→end (the side
+    /// `(-dy, dx)` points to), `-1` right.
+    pub side: i8,
 }
 
 fn is_lamp(piece: &Furniture) -> bool {
@@ -1003,20 +1006,18 @@ fn is_lamp(piece: &Furniture) -> bool {
 }
 
 /// Whether a piece belongs on a wall elevation (not a door, a cabinet, or
-/// something standing in the room). Lamps go on, including ceiling ones.
+/// something standing in the room, nor a lamp hanging from the ceiling).
 fn is_wall_fixture(piece: &Furniture) -> bool {
-    if !piece.visible || piece.is_opening() || piece.is_group() {
+    if !piece.visible || piece.is_opening() || piece.is_group() || on_ceiling(piece) {
         return false;
     }
     if is_lamp(piece) {
         return true;
     }
-    if on_ceiling(piece)
-        || matches!(
-            mount_of(&piece.catalog),
-            Some(Mount::Ceiling | Mount::Floor | Mount::Furniture)
-        )
-    {
+    if matches!(
+        mount_of(&piece.catalog),
+        Some(Mount::Ceiling | Mount::Floor | Mount::Furniture)
+    ) {
         return false;
     }
     if wall_mounted(&piece.catalog) {
@@ -1030,7 +1031,8 @@ fn is_wall_fixture(piece: &Furniture) -> bool {
 }
 
 /// Pieces set on each wall, in `walls` order. A point is given to the
-/// nearest wall it sits in, so a corner socket is not drawn twice.
+/// nearest wall it sits in or on, so a corner socket is not drawn twice; a
+/// lamp in the middle of a room is on no wall.
 pub fn wall_fixtures(
     walls: &[crate::elements::Wall],
     furniture: &[Furniture],
@@ -1040,8 +1042,7 @@ pub fn wall_fixtures(
         if !is_wall_fixture(piece) {
             continue;
         }
-        let lamp = is_lamp(piece);
-        let Some((i, along)) = walls
+        let Some((i, along, side)) = walls
             .iter()
             .enumerate()
             .filter(|(_, w)| !w.is_arc() && w.level == piece.level)
@@ -1051,17 +1052,25 @@ pub fn wall_fixtures(
                     return None;
                 }
                 let dist = distance_to_segment(piece.position, w.start, w.end);
-                if !lamp && dist > w.thickness / 2.0 + IN_WALL {
+                if dist > w.thickness / 2.0 + IN_WALL {
                     return None;
                 }
                 let dir = ((w.end.x - w.start.x) / len, (w.end.y - w.start.y) / len);
-                let along = ((piece.position.x - w.start.x) * dir.0
-                    + (piece.position.y - w.start.y) * dir.1)
-                    .clamp(0.0, len);
-                Some((i, along, dist))
+                let (rx, ry) = (piece.position.x - w.start.x, piece.position.y - w.start.y);
+                let along = (rx * dir.0 + ry * dir.1).clamp(0.0, len);
+                // Signed offset toward the left normal (-dy, dx); a point on
+                // the centre line goes by the way its front looks.
+                let offset = -rx * dir.1 + ry * dir.0;
+                let lean = if offset.abs() > 0.5 {
+                    offset
+                } else {
+                    let front = crate::front::front_vector(piece.angle);
+                    -front.x * dir.1 + front.y * dir.0
+                };
+                Some((i, along, if lean < 0.0 { -1 } else { 1 }, dist))
             })
-            .min_by(|a, b| a.2.total_cmp(&b.2))
-            .map(|(i, along, _)| (i, along))
+            .min_by(|a, b| a.3.total_cmp(&b.3))
+            .map(|(i, along, side, _)| (i, along, side))
         else {
             continue;
         };
@@ -1073,6 +1082,7 @@ pub fn wall_fixtures(
             height: piece.height.max(1.0),
             name: piece.name.clone(),
             catalog: piece.catalog.clone(),
+            side,
         });
     }
     for list in &mut out {
@@ -1567,7 +1577,7 @@ mod tests {
             Point2::new(400.0, 200.0),
         );
         let lists = wall_fixtures(&[wall, other], &[low, lamp, ceiling, sofa]);
-        assert_eq!(lists[0].len(), 3, "{:?}", lists[0]);
+        assert_eq!(lists[0].len(), 2, "{:?}", lists[0]);
         assert!(
             lists[0]
                 .iter()
@@ -1579,12 +1589,10 @@ mod tests {
                 .any(|f| f.name == "Wandlampe" && (f.along - 250.0).abs() < 0.1)
         );
         assert!(
-            lists[0]
-                .iter()
-                .any(|f| f.name == "Pendente" && (f.along - 150.0).abs() < 0.1),
-            "ceiling lamps sit on the nearest wall: {:?}",
-            lists[0]
+            lists.iter().flatten().all(|f| f.name != "Pendente"),
+            "a ceiling lamp is on no wall: {lists:?}"
         );
+        assert!(lists[0].iter().all(|f| f.side == 1), "{:?}", lists[0]);
         assert!(lists[1].is_empty(), "nothing sits on the far wall");
     }
 }
