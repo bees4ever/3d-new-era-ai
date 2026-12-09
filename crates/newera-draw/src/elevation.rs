@@ -1150,12 +1150,6 @@ fn shift(p: &mut Primitive, dy: f64) {
 mod tests {
     use newera_core::{Room, WallId};
 
-    use super::*;
-
-    fn texts(scene: &Scene) -> Vec<String> {
-        scene
-            .items
-            .iter()
     #[test]
     fn notes_naming_other_elements_leave_the_sheet() {
         use super::plain_name;
@@ -1174,6 +1168,12 @@ mod tests {
         assert_eq!(plain_name("Wandleuchte (Up/Down)"), "Wandleuchte (Up/Down)");
     }
 
+    use super::*;
+
+    fn texts(scene: &Scene) -> Vec<String> {
+        scene
+            .items
+            .iter()
             .filter_map(|i| match &i.primitive {
                 Primitive::Text { text, .. } => Some(text.clone()),
                 _ => None,
