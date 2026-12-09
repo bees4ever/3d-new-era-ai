@@ -667,6 +667,27 @@ pub(crate) fn show(app: &mut NewEraApp, ctx: &egui::Context, dialog: Dialog) -> 
             mut keep_ratio,
         } => {
             let before = (piece.width, piece.depth, piece.height);
+            // A point of the electrical project goes on a circuit: the ones
+            // already used are offered, a new name starts another.
+            let electrical = piece.light.is_some()
+                || newera_core::electrical::discipline_of(&piece)
+                    == Some(newera_core::Discipline::Electrical);
+            let circuits: Vec<String> = if electrical {
+                let doc = app.document.read();
+                let mut names: Vec<String> = doc
+                    .home()
+                    .furniture
+                    .iter()
+                    .flat_map(newera_core::Furniture::flatten)
+                    .filter_map(|f| f.properties.get(newera_core::electrical::CIRCUIT_KEY))
+                    .cloned()
+                    .collect();
+                names.sort();
+                names.dedup();
+                names
+            } else {
+                Vec::new()
+            };
             let answer = modal(
                 ctx,
                 &crate::i18n::fill("Modificar {}", &[&piece.name.to_lowercase()]),
@@ -757,6 +778,40 @@ pub(crate) fn show(app: &mut NewEraApp, ctx: &egui::Context, dialog: Dialog) -> 
                             ui.end_row();
                         }
                     });
+                    if electrical {
+                        crate::theme::section(ui, crate::i18n::tr("Elétrica"));
+                        grid(ui, "furniture-circuit", |ui| {
+                            ui.label(crate::i18n::tr("Circuito"));
+                            ui.horizontal_wrapped(|ui| {
+                                let key = newera_core::electrical::CIRCUIT_KEY;
+                                let mut circuit =
+                                    piece.properties.get(key).cloned().unwrap_or_default();
+                                let mut changed = ui
+                                    .add(
+                                        egui::TextEdit::singleline(&mut circuit)
+                                            .desired_width(80.0)
+                                            .hint_text(crate::i18n::tr("Ex.: C3")),
+                                    )
+                                    .changed();
+                                // The circuits already used, one click each.
+                                for name in &circuits {
+                                    if ui.selectable_label(*name == circuit, name).clicked() {
+                                        circuit.clone_from(name);
+                                        changed = true;
+                                    }
+                                }
+                                if changed {
+                                    let circuit = circuit.trim();
+                                    if circuit.is_empty() {
+                                        piece.properties.remove(key);
+                                    } else {
+                                        piece.properties.insert(key.into(), circuit.to_owned());
+                                    }
+                                }
+                            });
+                            ui.end_row();
+                        });
+                    }
                     egui::CollapsingHeader::new(crate::i18n::tr("Informações"))
                         .id_salt("piece_info")
                         .show(ui, |ui| {

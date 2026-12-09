@@ -616,6 +616,7 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
             "Keine Stromkreise: Punkte Stromkreisen zuweisen (MCP electrical assign).",
         ],
         "Circuito" => ["Circuit", "Circuito", "Circuit", "Stromkreis"],
+        "Ex.: C3" => ["e.g. C3", "Ej.: C3", "Ex. : C3", "z. B. C3"],
         "Pontos" => ["Points", "Puntos", "Points", "Punkte"],
         "VA" => ["VA", "VA", "VA", "VA"],
         "V" => ["V", "V", "V", "V"],

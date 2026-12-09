@@ -3225,6 +3225,57 @@ mod tests {
     }
 
     #[test]
+    fn an_imported_socket_is_put_on_a_circuit_in_its_dialog() {
+        let mut h = app_with_wall();
+        let socket = {
+            let document = h.state().document.clone();
+            let mut doc = document.write();
+            let id = doc.new_furniture_id();
+            let mut used = newera_catalog::find("outlet-low")
+                .unwrap()
+                .instantiate(id, Point2::new(100.0, 100.0));
+            used.properties
+                .insert(newera_core::electrical::CIRCUIT_KEY.into(), "C2".into());
+            doc.execute(Command::insert(used)).unwrap();
+            let socket = newera_core::Furniture {
+                id: doc.new_furniture_id(),
+                catalog: "imported".into(),
+                name: "SCHUKO-Steckdose".into(),
+                position: Point2::new(200.0, 8.0),
+                width: 8.0,
+                depth: 1.0,
+                height: 8.0,
+                ..newera_core::Furniture::default()
+            };
+            doc.execute(Command::insert(socket.clone())).unwrap();
+            socket
+        };
+        h.state_mut().dialog =
+            crate::dialogs::Dialog::modify(&[newera_core::Element::Furniture(socket.clone())]);
+        h.run_steps(3);
+        h.get_by_label("Circuito");
+        // Below the fold of the dialog: scrolled to, as by hand.
+        h.get_by_label("C2").scroll_to_me();
+        h.run_steps(3);
+        h.get_by_label("C2").click();
+        h.run_steps(3);
+        h.get_by_label("OK").click();
+        h.run_steps(3);
+        let circuit = h
+            .state()
+            .document
+            .read()
+            .home()
+            .piece(socket.id)
+            .and_then(|f| {
+                f.properties
+                    .get(newera_core::electrical::CIRCUIT_KEY)
+                    .cloned()
+            });
+        assert_eq!(circuit.as_deref(), Some("C2"));
+    }
+
+    #[test]
     fn the_load_schedule_opens_from_the_discipline_menu() {
         let mut h = app_with_wall();
         {
