@@ -34,6 +34,7 @@ pub struct SheetWords {
     pub waste: String,
     pub water: String,
     pub other: String,
+    pub radiator: String,
     /// Letters printed beside the symbols.
     pub cooker_letter: String,
     pub appliance_letter: String,
@@ -63,6 +64,7 @@ impl Default for SheetWords {
             waste: "Waste water".into(),
             water: "Water connection".into(),
             other: "Other point".into(),
+            radiator: "Radiator".into(),
             cooker_letter: "C".into(),
             appliance_letter: "E".into(),
             cold_letter: "CW".into(),
@@ -90,6 +92,7 @@ const ELECTRIC: Color = Color::rgb(205, 30, 30);
 const WATER: Color = Color::rgb(30, 70, 205);
 const INK: Color = Color::rgb(30, 30, 36);
 const FURNITURE: Color = Color::rgb(170, 172, 178);
+const HEAT: Color = Color::rgb(215, 105, 20);
 const PAPER: Color = Color::rgb(255, 255, 255);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -106,6 +109,7 @@ enum Kind {
     Hot,
     Waste,
     Water,
+    Radiator,
     Other,
 }
 
@@ -113,6 +117,7 @@ impl Kind {
     fn color(self) -> Color {
         match self {
             Self::Cold | Self::Hot | Self::Waste | Self::Water => WATER,
+            Self::Radiator => HEAT,
             _ => ELECTRIC,
         }
     }
@@ -131,6 +136,7 @@ impl Kind {
             Self::Hot => &words.hot,
             Self::Waste => &words.waste,
             Self::Water => &words.water,
+            Self::Radiator => &words.radiator,
             Self::Other => &words.other,
         }
     }
@@ -165,6 +171,8 @@ fn kind_by_name(name: &str) -> Option<Kind> {
             "appliance",
         ]) {
             Kind::Appliance
+        } else if has(&["heizk", "radiator", "radiador", "konvektor", "convector"]) {
+            Kind::Radiator
         } else if has(&["kaltwasser", "cold water", "água fria", "agua fria"]) {
             Kind::Cold
         } else if has(&["warmwasser", "hot water", "água quente", "agua quente"]) {
@@ -190,6 +198,7 @@ fn kind_of(fix: &WallFixture, piece: Option<&Furniture>) -> Kind {
         "cold-water" => Some(Kind::Cold),
         "hot-water" => Some(Kind::Hot),
         "sewer" | "drain" => Some(Kind::Waste),
+        c if newera_core::mounting::is_radiator(c) => Some(Kind::Radiator),
         _ => piece.and_then(|p| match point_kind(p) {
             PointKind::Lighting => Some(Kind::Light),
             PointKind::Outlet => Some(Kind::Socket),
@@ -222,6 +231,8 @@ struct Mark {
     /// Centre height above the floor.
     h: f64,
     name: String,
+    /// Drawn at its size (a radiator), width and height in cm.
+    size: Option<(f64, f64)>,
 }
 
 fn unit(wall: &Wall) -> Option<(f64, f64, f64)> {
@@ -545,10 +556,49 @@ impl Sheet<'_> {
     }
 
     /// Draws the installation symbol of `kind` centred on `c`.
+    /// A radiator at its size around `c`: its outline and the fins.
+    fn radiator(&mut self, c: Point2, w: f64, h: f64) {
+        let (x0, x1, y0, y1) = (c.x - w / 2.0, c.x + w / 2.0, c.y - h / 2.0, c.y + h / 2.0);
+        self.rect(x0, y0, x1, y1, HEAT, 0.8, Some(PAPER));
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        let fins = ((w / 8.0).round() as usize).clamp(2, 40);
+        for i in 1..fins {
+            #[allow(clippy::cast_precision_loss)]
+            let x = x0 + w * i as f64 / fins as f64;
+            self.line(
+                vec![Point2::new(x, y0 + h * 0.12), Point2::new(x, y1 - h * 0.12)],
+                HEAT,
+                0.4,
+            );
+        }
+    }
+
     fn mark(&mut self, kind: Kind, count: usize, c: Point2) {
         let s = self.symbol();
         let color = kind.color();
         match kind {
+            Kind::Radiator => {
+                let (w, h) = (s * 0.9, s * 0.5);
+                self.rect(
+                    c.x - w / 2.0,
+                    c.y - h / 2.0,
+                    c.x + w / 2.0,
+                    c.y + h / 2.0,
+                    color,
+                    0.8,
+                    Some(PAPER),
+                );
+                for f in [-0.25, 0.0, 0.25] {
+                    self.line(
+                        vec![
+                            Point2::new(c.x + w * f, c.y - h * 0.35),
+                            Point2::new(c.x + w * f, c.y + h * 0.35),
+                        ],
+                        color,
+                        0.4,
+                    );
+                }
+            }
             Kind::Socket | Kind::DoubleSocket => {
                 let n = if kind == Kind::DoubleSocket {
                     count.max(2)
@@ -860,6 +910,7 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
                 x,
                 h,
                 name: plain_name(&fix.name),
+                size: (kind == Kind::Radiator).then_some((fix.width, fix.height)),
             },
             x,
         ));
@@ -932,7 +983,10 @@ pub fn face_scene(home: &Home, face: &WallFace, k: f64, words: &SheetWords) -> S
     }
 
     for m in &marks {
-        sheet.mark(m.kind, m.count, Point2::new(m.x, -m.h));
+        match m.size {
+            Some((w, h)) => sheet.radiator(Point2::new(m.x, -m.h), w, h),
+            None => sheet.mark(m.kind, m.count, Point2::new(m.x, -m.h)),
+        }
     }
 
     // Callouts above the wall: one box per name and spot, leaders to each
@@ -1254,6 +1308,37 @@ mod tests {
         );
         assert!(h.iter().any(|t| t == "109"), "{h:?}");
         assert!(k.iter().any(|t| t == "seen from Kitchen"), "{k:?}");
+    }
+
+    #[test]
+    fn a_radiator_behind_a_wardrobe_is_drawn_as_a_point_at_its_size() {
+        let mut home = two_rooms();
+        let mut radiator = piece(10, "radiator-120", "Heizkörper", (150.0, 12.5), 15.0);
+        (radiator.width, radiator.depth, radiator.height) = (120.0, 10.0, 50.0);
+        let mut wardrobe = piece(11, "wardrobe", "Schrank", (150.0, 45.0), 0.0);
+        (wardrobe.width, wardrobe.depth, wardrobe.height) = (200.0, 60.0, 220.0);
+        home.furniture.extend([radiator, wardrobe]);
+        let face = wall_faces(&home, &home.walls)
+            .into_iter()
+            .find(|f| f.rooms == ["Kitchen"])
+            .unwrap();
+        let scene = face_scene(&home, &face, 1.0, &SheetWords::default());
+        let t = texts(&scene);
+        assert!(t.iter().any(|t| t == "Heizkörper"), "callout: {t:?}");
+        assert!(t.iter().any(|t| t == "Radiator"), "legend: {t:?}");
+        assert!(t.iter().any(|t| t == "40"), "centre height: {t:?}");
+        // Its outline, drawn over the wardrobe: the last item in its colour
+        // comes after every grey one.
+        let last = |c: Color| {
+            scene.items.iter().rposition(|i| match &i.primitive {
+                Primitive::Line { color, .. } => *color == c,
+                _ => false,
+            })
+        };
+        assert!(
+            last(HEAT) > last(FURNITURE),
+            "radiator drawn over the wardrobe"
+        );
     }
 
     #[test]

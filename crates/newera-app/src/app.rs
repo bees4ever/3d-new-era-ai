@@ -4405,6 +4405,7 @@ fn sheet_words() -> newera_draw::SheetWords {
         waste: tr("Esgoto").into(),
         water: tr("Ponto de água").into(),
         other: tr("Outro ponto").into(),
+        radiator: tr("Radiador").into(),
         cooker_letter: cooker.into(),
         appliance_letter: appliance.into(),
         cold_letter: cold.into(),

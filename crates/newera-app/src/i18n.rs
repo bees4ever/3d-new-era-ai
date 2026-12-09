@@ -2105,6 +2105,7 @@ fn translations(pt: &str) -> Option<[&'static str; 4]> {
         ],
         "Estante" => ["Shelving unit", "Estantería", "Étagère", "Regal"],
         "Tapete" => ["Rug", "Alfombra", "Tapis", "Teppich"],
+        "Radiador" => ["Radiator", "Radiador", "Radiateur", "Heizkörper"],
         "Radiador de painel 60×10×50" => [
             "Panel radiator 60×10×50",
             "Radiador de panel 60×10×50",

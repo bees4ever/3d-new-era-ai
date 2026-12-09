@@ -1005,6 +1005,11 @@ fn is_lamp(piece: &Furniture) -> bool {
     crate::electrical::point_kind(piece) == crate::electrical::PointKind::Lighting
 }
 
+/// A panel radiator or convector: hung on a wall, its pipes come out of it.
+pub fn is_radiator(catalog: &str) -> bool {
+    catalog.starts_with("radiator") || catalog.starts_with("convector")
+}
+
 /// Whether a piece belongs on a wall elevation (not a door, a cabinet, or
 /// something standing in the room, nor a lamp hanging from the ceiling).
 fn is_wall_fixture(piece: &Furniture) -> bool {
@@ -1016,7 +1021,7 @@ fn is_wall_fixture(piece: &Furniture) -> bool {
     if piece.width.max(piece.height) < 2.0 {
         return false;
     }
-    if is_lamp(piece) {
+    if is_lamp(piece) || is_radiator(&piece.catalog) {
         return true;
     }
     if matches!(
