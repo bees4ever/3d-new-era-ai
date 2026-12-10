@@ -2442,6 +2442,11 @@ impl NewEraApp {
         for event in events {
             match event {
                 PlanEvent::Modify(ids) => self.open_modify(&ids),
+                PlanEvent::Duplicate => {
+                    let selected = self.selected_elements();
+                    self.paste(selected);
+                }
+                PlanEvent::Delete => self.delete_selection(),
                 PlanEvent::NewStair { bottom, top } => {
                     let form = crate::stairs::StairForm::new(&self.document.read(), bottom, top);
                     self.dialog = Some(Dialog::Stair(form));

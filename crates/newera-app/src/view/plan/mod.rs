@@ -53,6 +53,10 @@ pub(crate) enum Tool {
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum PlanEvent {
     Modify(Vec<ElementId>),
+    /// Copy the selection, chosen from the right-click menu.
+    Duplicate,
+    /// Remove the selection, chosen from the right-click menu.
+    Delete,
     NewLabel(Point2),
     Calibrate {
         a: Point2,
@@ -357,6 +361,43 @@ impl PlanView {
                     if multi_click(&response) && hit.is_some() {
                         events.push(PlanEvent::Modify(input.selection.iter().copied().collect()));
                     }
+                }
+                // A right click picks what is under the pointer, as a left
+                // click would, unless it is already part of the selection;
+                // the menu then acts on the selection.
+                if response.secondary_clicked()
+                    && let Some(p) = raw
+                {
+                    let outlines = home.wall_outlines();
+                    match hit::pick(&home, &outlines, p, tolerance) {
+                        Some(id) if !input.selection.contains(&id) => {
+                            input.selection.clear();
+                            input.selection.insert(id);
+                        }
+                        Some(_) => {}
+                        None => input.selection.clear(),
+                    }
+                }
+                if !input.selection.is_empty() {
+                    let selection: Vec<ElementId> = input.selection.iter().copied().collect();
+                    response.context_menu(|ui| {
+                        let item = |ui: &mut egui::Ui, glyph, label, key| {
+                            crate::app::menu_item(ui, glyph, crate::i18n::tr(label), key, true)
+                        };
+                        if item(ui, crate::icon::COPY_SIMPLE, "Duplicar", "Ctrl+D") {
+                            events.push(PlanEvent::Duplicate);
+                            ui.close();
+                        }
+                        if item(ui, crate::icon::PENCIL_SIMPLE, "Modificar…", "Enter") {
+                            events.push(PlanEvent::Modify(selection));
+                            ui.close();
+                        }
+                        ui.separator();
+                        if item(ui, crate::icon::TRASH, "Excluir", "Del") {
+                            events.push(PlanEvent::Delete);
+                            ui.close();
+                        }
+                    });
                 }
             }
             Tool::Walls => self.walls_tool(
@@ -1457,6 +1498,9 @@ mod tests {
                 },
                 state,
             );
+        let mut fonts = egui::FontDefinitions::default();
+        crate::icon::add_to_fonts(&mut fonts);
+        h.ctx.set_fonts(fonts);
         // A fixed view keeps test coordinates on screen regardless of auto-fit.
         h.state_mut().plan.pending_fit = false;
         h.state_mut().plan.camera = Camera {
@@ -1583,6 +1627,38 @@ mod tests {
         assert!(zones[0].points.len() >= 3);
         assert!(zones[0].value.is_none());
         assert!((zones[0].height - 250.0).abs() < 0.5);
+    }
+
+    #[test]
+    fn right_click_selects_the_element_and_offers_to_duplicate_it() {
+        use egui_kittest::kittest::Queryable;
+        let mut h = harness(square(400.0), Tool::Select);
+        let pos = screen(&h, (200.0, 0.0));
+        h.hover_at(pos);
+        h.step();
+        for pressed in [true, false] {
+            h.event(Event::PointerButton {
+                pos,
+                button: PointerButton::Secondary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+            h.step();
+        }
+        h.run_steps(3);
+        assert_eq!(h.state().selection.len(), 1, "the wall under the pointer");
+        h.get_by_label_contains(crate::i18n::tr("Duplicar")).click();
+        h.run_steps(3);
+        assert!(
+            matches!(h.state().events.as_slice(), [PlanEvent::Duplicate]),
+            "{:?}",
+            h.state().events
+        );
+        assert!(
+            h.query_by_label_contains(crate::i18n::tr("Excluir"))
+                .is_none(),
+            "the menu closes"
+        );
     }
 
     #[test]
